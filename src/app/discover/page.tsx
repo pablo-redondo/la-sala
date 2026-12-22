@@ -117,13 +117,13 @@ export default async function DiscoverPage({ searchParams }: { searchParams: Pro
         {/* Pagination */}
         {totalPages > 1 && (
           <div style={{ display: 'flex', justifyContent: 'center', gap: 6, marginTop: 40, flexWrap: 'wrap' }}>
-            {currentPage > 1 && <PaginationLink sp={sp} page={currentPage - 1} label="←" />}
+            {currentPage > 1 && <PaginationLink sp={sp} page={currentPage - 1} label="Anterior" />}
             {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
               const p = Math.max(1, currentPage - 2) + i
               if (p > totalPages) return null
               return <PaginationLink key={p} sp={sp} page={p} label={String(p)} active={p === currentPage} />
             })}
-            {currentPage < totalPages && <PaginationLink sp={sp} page={currentPage + 1} label="→" />}
+            {currentPage < totalPages && <PaginationLink sp={sp} page={currentPage + 1} label="Siguiente" />}
           </div>
         )}
       </div>

@@ -28,7 +28,7 @@ export default async function SeasonPage({ params }: { params: Promise<{ id: str
       <div style={{ borderBottom: '1px solid var(--border)', background: 'var(--surface)' }}>
         <div className="page-inner" style={{ paddingTop: 20, paddingBottom: 20 }}>
           <Link href={`/tmdb/tv/${id}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'rgba(255,255,255,0.5)', fontSize: 12, fontWeight: 600, textDecoration: 'none', marginBottom: 16 }}>
-            ← {show?.name ?? 'Serie'}
+            Volver a {show?.name ?? 'la serie'}
           </Link>
           <div style={{ display: 'flex', gap: 18, alignItems: 'flex-start' }}>
             {seasonPoster && (
@@ -58,21 +58,21 @@ export default async function SeasonPage({ params }: { params: Promise<{ id: str
             const still = ep.still_path ? `https://image.tmdb.org/t/p/w300${ep.still_path}` : null
             const hasRating = ep.vote_average > 0
             return (
-              <div key={ep.id} style={{
+              <div key={ep.id} className="episode-row" style={{
                 display: 'flex', gap: 16, alignItems: 'flex-start',
                 padding: '16px 0', borderBottom: '1px solid var(--border)',
               }}>
-                <div style={{ flexShrink: 0, width: 34, textAlign: 'right', paddingTop: 4 }}>
+                <div className="episode-num" style={{ flexShrink: 0, width: 34, textAlign: 'right', paddingTop: 4 }}>
                   <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--muted)' }}>{ep.episode_number}</span>
                 </div>
                 {still ? (
-                  <div style={{ flexShrink: 0, width: 'clamp(100px, 14vw, 160px)', aspectRatio: '16/9', borderRadius: 8, overflow: 'hidden', background: 'var(--surface2)', position: 'relative' }}>
+                  <div style={{ flexShrink: 0, width: 'var(--still-w)', aspectRatio: '16/9', borderRadius: 8, overflow: 'hidden', background: 'var(--surface2)', position: 'relative' }}>
                     <Image src={still} alt={ep.name} fill sizes="160px" style={{ objectFit: 'cover' }} />
                   </div>
                 ) : (
-                  <div style={{ flexShrink: 0, width: 'clamp(100px, 14vw, 160px)', aspectRatio: '16/9', borderRadius: 8, background: 'var(--surface2)' }} />
+                  <div style={{ flexShrink: 0, width: 'var(--still-w)', aspectRatio: '16/9', borderRadius: 8, background: 'var(--surface2)' }} />
                 )}
-                <div style={{ flex: 1, minWidth: 0 }}>
+                <div className="episode-info" style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap', marginBottom: 4 }}>
                     <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)', lineHeight: 1.3 }}>{ep.name}</p>
                     {hasRating && (

@@ -92,8 +92,8 @@ function TmdbHeroInner({ items, type }: Props) {
               display: 'inline-flex', alignItems: 'center', gap: 6,
               background: 'var(--gradient-soft)', border: '1px solid rgba(139,92,246,0.35)',
               fontSize: 10, fontWeight: 800,
-              padding: '4px 11px', borderRadius: 999, letterSpacing: '0.1em', textTransform: 'uppercase',
-            }} className="text-gradient">
+              padding: '4px 11px', borderRadius: 999, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text)',
+            }}>
               <span style={{ width: 5, height: 5, background: 'var(--cyan)', borderRadius: '50%', animation: 'pulseDot 2s infinite' }} />
               Destacado
             </span>
@@ -136,13 +136,12 @@ function TmdbHeroInner({ items, type }: Props) {
           )}
 
           {/* Buttons */}
-          <div style={{ display: 'flex', gap: 10, paddingTop: 6 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, paddingTop: 6 }}>
             <Link href={href} className="btn-gradient" style={{
               fontSize: 13,
               padding: '12px 26px', borderRadius: 'var(--radius)', textDecoration: 'none',
               display: 'inline-flex', alignItems: 'center', gap: 7,
             }}>
-              <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M3 2l7 4-7 4V2z"/></svg>
               Ver detalles
             </Link>
             <Link href={href} className="btn-ghost" style={{
@@ -171,7 +170,7 @@ function TmdbHeroInner({ items, type }: Props) {
 
       {/* Thumbnail strip */}
       <div style={{ position: 'relative', zIndex: 2 }}>
-        <div className="page-inner" style={{
+        <div className="page-inner hero-thumbs scrollbar-hide" style={{
           paddingTop: 12, paddingBottom: 14,
           display: 'flex', alignItems: 'center', gap: 8,
           borderTop: '1px solid rgba(255,255,255,0.05)',
@@ -202,7 +201,7 @@ function TmdbHeroInner({ items, type }: Props) {
           })}
 
           {/* Arrows */}
-          <div style={{ marginLeft: 'auto', display: 'flex', gap: 6 }}>
+          <div className="scroll-controls" style={{ marginLeft: 'auto', display: 'flex', gap: 6 }}>
             {(['←', '→'] as const).map((arrow, i) => (
               <button key={arrow}
                 onClick={() => goTo(i === 0 ? (current - 1 + items.length) % items.length : (current + 1) % items.length)}

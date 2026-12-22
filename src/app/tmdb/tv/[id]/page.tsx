@@ -84,7 +84,7 @@ export default async function TmdbTVPage({ params }: { params: Promise<{ id: str
 
       <div className="page-inner" style={{ marginTop: -380, position: 'relative', zIndex: 10 }}>
 
-        <Link href="/tv" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'rgba(255,255,255,0.62)', fontSize: 12, fontWeight: 600, textDecoration: 'none', marginBottom: 20 }}>← Series</Link>
+        <Link href="/tv" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'rgba(255,255,255,0.62)', fontSize: 12, fontWeight: 600, textDecoration: 'none', marginBottom: 20 }}>Volver a Series</Link>
 
         {/* Hero row */}
         <div style={{ display: 'flex', gap: 28, alignItems: 'flex-end' }} className="hero-row">

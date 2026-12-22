@@ -37,7 +37,7 @@ function TmdbWatchlistCard({ item, onRemove }: { item: TmdbWatchlistItem; onRemo
         </div>
       </Link>
       <button data-remove onClick={onRemove} style={{
-        position: 'absolute', top: 8, left: 8,
+        position: 'absolute', top: 36, left: 8,
         background: 'rgba(239,68,68,0.9)', color: '#fff', fontSize: 11, fontWeight: 700,
         padding: '4px 10px', borderRadius: 8, border: 'none', cursor: 'pointer',
         opacity: 0, transition: 'opacity .2s',
@@ -71,7 +71,7 @@ function OmdbWatchlistCard({ item, onRemove }: { item: OmdbDetail; onRemove: () 
         </div>
       </Link>
       <button data-remove onClick={onRemove} style={{
-        position: 'absolute', top: 8, left: 8,
+        position: 'absolute', top: 36, left: 8,
         background: 'rgba(239,68,68,0.9)', color: '#fff', fontSize: 11, fontWeight: 700,
         padding: '4px 10px', borderRadius: 8, border: 'none', cursor: 'pointer',
         opacity: 0, transition: 'opacity .2s',
@@ -129,6 +129,7 @@ export default function WatchlistClient() {
       </div>
 
       <style>{`
+        @media (hover: none) { .wl-card [data-remove] { opacity: 1 !important; min-height: 32px; } }
         .wl-card:hover .wl-card-img { transform: translateY(-4px); box-shadow: 0 16px 36px -8px rgba(0,0,0,0.7), 0 0 0 1px rgba(139,92,246,0.25); }
       `}</style>
     </div>

@@ -65,7 +65,7 @@ export default async function TVDetailPage({ params }: { params: Promise<{ id: s
           background: 'rgba(0,0,0,0.35)', backdropFilter: 'blur(10px)',
           padding: '6px 14px', borderRadius: 999,
           border: '1px solid rgba(255,255,255,0.1)',
-        }}>← Series</Link>
+        }}>Volver a Series</Link>
 
         <div style={{ display: 'flex', gap: 36, alignItems: 'flex-start', flexWrap: 'wrap' }}>
 
@@ -147,7 +147,7 @@ export default async function TVDetailPage({ params }: { params: Promise<{ id: s
                   color: 'var(--text)', fontSize: 13, fontWeight: 700,
                   padding: '10px 18px', borderRadius: 'var(--radius)', textDecoration: 'none',
                 }}
-              >IMDb ↗</Link>
+              >IMDb</Link>
             </div>
           </div>
         </div>
@@ -208,7 +208,8 @@ export default async function TVDetailPage({ params }: { params: Promise<{ id: s
       )}
 
       <style>{`
-        @media (max-width: 640px) { .detail-grid { grid-template-columns: 1fr !important; } }
+        @media (max-width: 900px) { .detail-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 32px !important; } }
+        .detail-grid > * { min-width: 0; }
       `}</style>
     </div>
   )

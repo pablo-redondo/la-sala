@@ -66,6 +66,7 @@ export default function DiscoverFilters({ genres, tvGenres }: Props) {
     boxShadow: active ? '0 0 0 1px rgba(139,92,246,0.15), 0 4px 16px -4px rgba(139,92,246,0.4)' : 'none',
     transition: 'all .2s var(--ease-out)',
     flexShrink: 0 as const,
+    whiteSpace: 'nowrap' as const,
   })
 
   return (
@@ -90,7 +91,7 @@ export default function DiscoverFilters({ genres, tvGenres }: Props) {
       {/* Genres */}
       <div>
         <p style={{ fontSize: 10, fontWeight: 800, color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>Género</p>
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+        <div className="chip-row scrollbar-hide">
           <button onClick={() => update('genre', '')} style={chip(!genre)}>Todos</button>
           {activeGenres.map(g => (
             <button key={g.id} onClick={() => update('genre', String(g.id))} style={chip(genre === String(g.id))}>
@@ -100,11 +101,11 @@ export default function DiscoverFilters({ genres, tvGenres }: Props) {
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
+      <div className="filter-groups">
         {/* Sort */}
         <div>
           <p style={{ fontSize: 10, fontWeight: 800, color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>Ordenar por</p>
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          <div className="chip-row scrollbar-hide">
             {SORT_OPTIONS.map(o => (
               <button key={o.value} onClick={() => update('sort', o.value)} style={chip(sort === o.value)}>
                 {o.label}
@@ -116,7 +117,7 @@ export default function DiscoverFilters({ genres, tvGenres }: Props) {
         {/* Rating */}
         <div>
           <p style={{ fontSize: 10, fontWeight: 800, color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>Nota mínima</p>
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          <div className="chip-row scrollbar-hide">
             {RATING_OPTIONS.map(o => (
               <button key={o.value} onClick={() => update('rating', o.value)} style={chip(rating === o.value)}>
                 {o.label}
@@ -128,7 +129,7 @@ export default function DiscoverFilters({ genres, tvGenres }: Props) {
         {/* Year */}
         <div>
           <p style={{ fontSize: 10, fontWeight: 800, color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>Año</p>
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          <div className="chip-row scrollbar-hide">
             {YEAR_OPTIONS.map(o => (
               <button key={o.value} onClick={() => update('year', o.value)} style={chip(year === o.value)}>
                 {o.label}

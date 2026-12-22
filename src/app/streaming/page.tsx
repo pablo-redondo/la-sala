@@ -23,7 +23,7 @@ function StreamingCard({ item }: { item: TaggedItem }) {
   const rating = item.vote_average > 0 ? item.vote_average.toFixed(1) : null
 
   return (
-    <Link href={`/tmdb/${item._type}/${item.id}`} style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', gap: 6, flexShrink: 0, width: 'clamp(120px, 9.5vw, 155px)' }} className="streaming-card">
+    <Link href={`/tmdb/${item._type}/${item.id}`} style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', gap: 6, flexShrink: 0, width: 'var(--card-w)' }} className="streaming-card">
       <div style={{ position: 'relative', aspectRatio: '2/3', borderRadius: 'var(--radius)', overflow: 'hidden', background: 'var(--surface2)' }}>
         {poster
           ? <Image src={poster} alt={title} fill sizes="155px" style={{ objectFit: 'cover', transition: 'transform .3s ease' }} className="streaming-img" />
@@ -114,7 +114,7 @@ export default async function StreamingPage() {
                       {movieCount} películas · {tvCount} series
                     </p>
                   </div>
-                  <Link href={`/discover?sort=popularity.desc&type=movie&provider=${provider.id}`} className="view-more-link" style={{ fontSize: 11, color: 'var(--muted2)', textDecoration: 'none', fontWeight: 600, flexShrink: 0, transition: 'color .2s' }}>Ver más →</Link>
+                  <Link href={`/discover?sort=popularity.desc&type=movie&provider=${provider.id}`} className="view-more-link" style={{ fontSize: 11, color: 'var(--muted2)', textDecoration: 'none', fontWeight: 600, flexShrink: 0, transition: 'color .2s' }}>Ver más</Link>
                 </div>
               </div>
 

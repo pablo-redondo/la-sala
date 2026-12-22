@@ -53,7 +53,7 @@ export default async function MoviesPage() {
         </div>
       </div>
 
-      <div style={{ paddingTop: 40, paddingBottom: 64, display: 'flex', flexDirection: 'column', gap: 52 }}>
+      <div style={{ paddingTop: 'clamp(24px, 4vw, 40px)', paddingBottom: 'clamp(40px, 6vw, 64px)', display: 'flex', flexDirection: 'column', gap: 'clamp(32px, 4.5vw, 52px)' }}>
         <TmdbCarousel items={trending.slice(0, 16)} title="Tendencias esta semana" subtitle="Lo más visto ahora mismo" type="movie" viewAllHref="/discover?sort=popularity.desc&type=movie" />
         <TmdbCarousel items={topRated.slice(0, 16)} title="Mejor valoradas de la historia" subtitle="Las más aclamadas de todos los tiempos" type="movie" viewAllHref="/top#movies" />
         <TmdbCarousel items={f(action)} title="Acción & Aventura" type="movie" viewAllHref="/discover?genre=28&type=movie" />

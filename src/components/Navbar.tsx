@@ -20,6 +20,9 @@ export default function Navbar() {
   const [focused, setFocused] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
+  // El menú queda abierto solo en la ruta donde se abrió: navegar lo cierra.
+  const [menuPath, setMenuPath] = useState<string | null>(null)
+  const menuOpen = menuPath === pathname
 
   function onSearch(e: React.FormEvent) {
     e.preventDefault()
@@ -52,15 +55,15 @@ export default function Navbar() {
       position: 'sticky', top: 0, zIndex: 100,
       height: 62,
       display: 'flex', alignItems: 'center',
-      background: scrolled ? 'rgba(8,7,13,0.85)' : 'rgba(8,7,13,0.55)',
+      background: menuOpen ? 'rgba(8,7,13,0.97)' : scrolled ? 'rgba(8,7,13,0.85)' : 'rgba(8,7,13,0.55)',
       backdropFilter: 'blur(20px) saturate(160%)',
       borderBottom: `1px solid ${scrolled ? 'var(--border2)' : 'transparent'}`,
       transition: 'background .3s var(--ease-out), border-color .3s var(--ease-out)',
     }}>
-      <div className="page-inner" style={{ width: '100%', display: 'flex', alignItems: 'center' }}>
+      <div className="page-inner nav-bar" style={{ width: '100%', display: 'flex', alignItems: 'center' }}>
 
         {/* Logo — flex:1 left */}
-        <div style={{ flex: 1, display: 'flex', alignItems: 'center' }}>
+        <div className="nav-side" style={{ display: 'flex', alignItems: 'center' }}>
           <Link href="/" className="logo-mark" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
             <span style={{
               position: 'relative', width: 26, height: 26, borderRadius: 8,
@@ -85,7 +88,7 @@ export default function Navbar() {
         </div>
 
         {/* Nav — centered */}
-        <nav style={{ display: 'flex', alignItems: 'center' }}>
+        <nav className="nav-links">
           {NAV.map(({ href, label }) => {
             const active = pathname === href || (href !== '/' && pathname.startsWith(href))
             return (
@@ -109,17 +112,16 @@ export default function Navbar() {
         </nav>
 
         {/* Right side — flex:1, justify-end */}
-        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 10 }}>
+        <div className="nav-side nav-actions" style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 10 }}>
           {/* Search box */}
-          <form onSubmit={onSearch}>
-            <div style={{
+          <form onSubmit={onSearch} className="nav-search">
+            <div className={`nav-search-box${focused ? ' is-focused' : ''}`} style={{
               display: 'flex', alignItems: 'center', gap: 6,
               background: focused ? 'var(--surface2)' : 'rgba(255,255,255,0.04)',
               border: `1px solid ${focused ? 'var(--violet)' : 'var(--border)'}`,
               borderRadius: 'var(--radius-full)',
               padding: '0 12px',
               height: 34,
-              width: focused ? 220 : 140,
               transition: 'width .3s var(--ease-out), background .2s, border-color .2s, box-shadow .2s',
               boxShadow: focused ? '0 0 0 3px rgba(139,92,246,0.15)' : 'none',
             }}>
@@ -127,6 +129,9 @@ export default function Navbar() {
                 <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
               </svg>
               <input
+                aria-label="Buscar"
+                enterKeyHint="search"
+                className="nav-input"
                 ref={inputRef}
                 value={q}
                 onChange={e => setQ(e.target.value)}
@@ -135,7 +140,7 @@ export default function Navbar() {
                 placeholder={focused ? 'Buscar películas, series...' : 'Buscar… /'}
                 style={{
                   background: 'transparent', border: 'none', outline: 'none',
-                  color: 'var(--text)', fontSize: 12, width: '100%',
+                  color: 'var(--text)', width: '100%', minWidth: 0,
                   fontFamily: 'inherit',
                 }}
               />
@@ -149,7 +154,7 @@ export default function Navbar() {
           </form>
 
           {/* Mi lista — gradient button */}
-          <Link href="/watchlist" className="btn-gradient" style={{
+          <Link href="/watchlist" aria-label="Mi lista" className="btn-gradient nav-list" style={{
             display: 'inline-flex', alignItems: 'center', gap: 6,
             fontSize: 12,
             padding: '0 16px', height: 34, borderRadius: 'var(--radius-full)',
@@ -159,10 +164,32 @@ export default function Navbar() {
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
               <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
             </svg>
-            Mi lista
+            <span className="nav-list-label">Mi lista</span>
           </Link>
+
+          <button type="button" className="nav-toggle" aria-expanded={menuOpen} aria-controls="nav-menu"
+            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            onClick={() => setMenuPath(menuOpen ? null : pathname)}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              {menuOpen ? <path d="M6 6l12 12M18 6L6 18"/> : <path d="M4 7h16M4 12h16M4 17h16"/>}
+            </svg>
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <nav id="nav-menu" className="nav-menu">
+          {[...NAV, { href: '/streaming', label: 'Streaming' }].map(({ href, label }) => {
+            const active = pathname === href || (href !== '/' && pathname.startsWith(href))
+            return (
+              <Link key={href} href={href} onClick={() => setMenuPath(null)}
+                aria-current={active ? 'page' : undefined}>
+                {label}
+              </Link>
+            )
+          })}
+        </nav>
+      )}
 
       <style>{`
         .nv::after {

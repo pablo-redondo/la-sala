@@ -96,7 +96,7 @@ function GenreTopList({ items, title, accentColor, href, type }: {
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
         <div style={{ width: 3, height: 12, background: accentColor, borderRadius: 2, flexShrink: 0 }} />
         <h3 style={{ fontSize: 12, fontWeight: 800, color: 'var(--text)', flex: 1 }}>{title}</h3>
-        <Link href={href} style={{ fontSize: 9, color: 'var(--muted)', textDecoration: 'none', flexShrink: 0 }}>Ver más →</Link>
+        <Link href={href} style={{ fontSize: 9, color: 'var(--muted)', textDecoration: 'none', flexShrink: 0 }}>Ver más</Link>
       </div>
       {items.slice(0, 8).map((item, i) => <MiniRankedRow key={item.id} item={item} rank={i + 1} type={type} />)}
     </div>
@@ -164,14 +164,14 @@ export default async function TopPage() {
       <div className="page-inner" style={{ paddingTop: 28, paddingBottom: 48, display: 'flex', flexDirection: 'column', gap: 36 }}>
 
         {/* Movies + TV side by side */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32, alignItems: 'start' }} className="top-main-grid">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 32, alignItems: 'start' }} className="top-main-grid">
 
           <section id="movies">
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
               <div style={{ width: 3, height: 14, background: 'var(--gradient)', borderRadius: 2 }} />
               <h2 style={{ fontSize: 13, fontWeight: 800, color: 'var(--text)' }}>Top Películas</h2>
               <span style={{ fontSize: 10, color: 'var(--muted)' }}>{movies.length}</span>
-              <Link href="/discover?sort=vote_average.desc&type=movie&rating=7" style={{ marginLeft: 'auto', fontSize: 10, color: 'var(--muted)', textDecoration: 'none', fontWeight: 600 }}>Ver todas →</Link>
+              <Link href="/discover?sort=vote_average.desc&type=movie&rating=7" style={{ marginLeft: 'auto', fontSize: 10, color: 'var(--muted)', textDecoration: 'none', fontWeight: 600 }}>Ver todas</Link>
             </div>
             <TopList items={movies} type="movie" limit={20} />
           </section>
@@ -181,7 +181,7 @@ export default async function TopPage() {
               <div style={{ width: 3, height: 14, background: 'var(--gradient)', borderRadius: 2 }} />
               <h2 style={{ fontSize: 13, fontWeight: 800, color: 'var(--text)' }}>Top Series</h2>
               <span style={{ fontSize: 10, color: 'var(--muted)' }}>{tvShows.length}</span>
-              <Link href="/discover?sort=vote_average.desc&type=tv&rating=7" style={{ marginLeft: 'auto', fontSize: 10, color: 'var(--muted)', textDecoration: 'none', fontWeight: 600 }}>Ver todas →</Link>
+              <Link href="/discover?sort=vote_average.desc&type=tv&rating=7" style={{ marginLeft: 'auto', fontSize: 10, color: 'var(--muted)', textDecoration: 'none', fontWeight: 600 }}>Ver todas</Link>
             </div>
             <TopList items={tvShows} type="tv" limit={20} />
           </section>
@@ -194,7 +194,7 @@ export default async function TopPage() {
             <h2 style={{ fontSize: 13, fontWeight: 800, color: 'var(--text)' }}>Rankings por Género</h2>
             <span style={{ fontSize: 10, color: 'var(--muted)', marginLeft: 2 }}>Top 8 en cada categoría</span>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12 }} className="genre-grid">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 250px), 1fr))', gap: 12 }}>
             {GENRE_TOPS.map(g => (
               <GenreTopList key={g.title} items={g.items} title={g.title} accentColor={g.color} href={g.href} type={g.type} />
             ))}
@@ -220,13 +220,7 @@ export default async function TopPage() {
         .top-row { transition: background .2s var(--ease-out); }
         .top-row:hover { background: var(--surface2) !important; border-radius: var(--radius); }
         .pill-link:hover { background: rgba(139,92,246,0.2) !important; border-color: rgba(139,92,246,0.4) !important; color: var(--text) !important; }
-        @media (max-width: 768px) {
-          .top-main-grid { grid-template-columns: 1fr !important; }
-          .genre-grid { grid-template-columns: repeat(2, 1fr) !important; }
-        }
-        @media (max-width: 480px) {
-          .genre-grid { grid-template-columns: 1fr !important; }
-        }
+        @media (max-width: 767px) { .top-main-grid { grid-template-columns: minmax(0, 1fr) !important; } }
       `}</style>
     </div>
   )

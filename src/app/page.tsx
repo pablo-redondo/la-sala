@@ -37,7 +37,7 @@ export default async function HomePage() {
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       <TmdbHero items={heroItems} type="movie" />
 
-      <div style={{ paddingTop: 40, paddingBottom: 72, display: 'flex', flexDirection: 'column', gap: 56 }}>
+      <div style={{ paddingTop: 'clamp(24px, 4vw, 40px)', paddingBottom: 'clamp(40px, 6vw, 72px)', display: 'flex', flexDirection: 'column', gap: 'clamp(32px, 4.5vw, 56px)' }}>
         {nowPlaying.filter(m => m.poster_path).length > 0 && (
           <TmdbCarousel
             items={nowPlaying.filter(m => m.poster_path).slice(0, 14)}
