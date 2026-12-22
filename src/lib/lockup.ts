@@ -9,14 +9,24 @@ const NORMAL = [185, 762, 762, 765, 767, 711, 654, 824, 810, 349, 648, 801, 645,
 const WIDE = [297, 943, 922, 941, 933, 861, 803, 1012, 999, 384, 749, 970, 770, 1163, 997, 997, 1010, 863, 1010, 938, 875, 863, 979, 921, 1221, 950, 942, 867, 799, 717, 796, 801, 800, 801, 803, 740, 816, 803, 365, 365, 358, 365, 416, 625, 301, 315, 374, 729, 374, 729, 1033, 380, 380, 308, 943, 861, 384, 1010, 979, 979, 941]
 
 const INDEX = new Map([...CHARS].map((c, i) => [c, i]))
-const FALLBACK = INDEX.get('O')!
+
+function indexOf(c: string): number | undefined {
+  // Las tildes que no están en la tabla miden lo mismo que su letra base.
+  return INDEX.get(c) ?? INDEX.get(c.normalize('NFD')[0])
+}
 
 type Widths = { narrow: number; normal: number; wide: number }
 
 function measure(text: string): Widths {
   let narrow = 0, normal = 0, wide = 0
   for (const c of text.toUpperCase()) {
-    const i = INDEX.get(c) ?? FALLBACK
+    const i = indexOf(c)
+    if (i === undefined) {
+      // Otros alfabetos (japonés, coreano, cirílico…) usan una fuente del sistema que no se estira.
+      const w = c.codePointAt(0)! >= 0x1100 ? 1030 : 900
+      narrow += w; normal += w; wide += w
+      continue
+    }
     narrow += NARROW[i]; normal += NORMAL[i]; wide += WIDE[i]
   }
   return { narrow: narrow / 1000, normal: normal / 1000, wide: wide / 1000 }
@@ -24,6 +34,7 @@ function measure(text: string): Widths {
 
 /** Valor de wdth (62–125) con el que el texto mide `target` em. */
 function stretchFor(w: Widths, target: number): number {
+  if (w.wide === w.narrow) return 100
   const t = target <= w.normal
     ? 62 + 38 * (target - w.narrow) / (w.normal - w.narrow)
     : 100 + 25 * (target - w.normal) / (w.wide - w.normal)
