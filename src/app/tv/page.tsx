@@ -53,7 +53,7 @@ export default async function TVPage() {
         </div>
       </div>
 
-      <div style={{ paddingTop: 40, paddingBottom: 64, display: 'flex', flexDirection: 'column', gap: 52 }}>
+      <div style={{ paddingTop: 'clamp(24px, 4vw, 40px)', paddingBottom: 'clamp(40px, 6vw, 64px)', display: 'flex', flexDirection: 'column', gap: 'clamp(32px, 4.5vw, 52px)' }}>
         {airingToday.filter(s => s.poster_path).length > 0 && (
           <TmdbCarousel items={airingToday.filter(s => s.poster_path).slice(0, 16)} title="Hoy en emisión" subtitle="Episodios que se emiten hoy" type="tv" />
         )}

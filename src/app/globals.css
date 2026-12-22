@@ -32,7 +32,10 @@
   --font-ui:      var(--font-space), system-ui, sans-serif;
 
   /* Layout */
-  --page-pad:  clamp(20px, 5vw, 84px);
+  --page-pad:  clamp(16px, 5vw, 84px);
+  --page-max:  1400px;
+  --card-w:    clamp(132px, 9.5vw, 155px);
+  --still-w:   clamp(120px, 14vw, 160px);
   --radius:    14px;
   --radius-lg: 22px;
   --radius-full: 999px;
@@ -53,10 +56,11 @@ body {
 }
 
 /* ── Layout containers ─────────────────────────────────────────────────────── */
-.page-inner   { max-width: 1400px; margin-left: auto; margin-right: auto; padding-left: var(--page-pad); padding-right: var(--page-pad); }
-.page-offset-l { padding-left: var(--page-pad); }
-.page-offset-r { padding-right: var(--page-pad); }
-.page-offset   { padding-left: var(--page-pad); padding-right: var(--page-pad); }
+.page-inner   { max-width: var(--page-max); margin-left: auto; margin-right: auto; padding-left: var(--page-pad); padding-right: var(--page-pad); }
+/* Filas a todo lo ancho: se alinean con .page-inner también en pantallas grandes. */
+.page-offset-l { padding-left: calc(var(--page-pad) + max(0px, (100% - var(--page-max)) / 2)); }
+.page-offset-r { padding-right: calc(var(--page-pad) + max(0px, (100% - var(--page-max)) / 2)); }
+.page-offset   { padding-left: calc(var(--page-pad) + max(0px, (100% - var(--page-max)) / 2)); padding-right: calc(var(--page-pad) + max(0px, (100% - var(--page-max)) / 2)); }
 
 /* ── Scrollbars ────────────────────────────────────────────────────────────── */
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
@@ -173,4 +177,76 @@ body::before {
 }
 .glow-card:hover {
   transform: translateY(-4px);
+}
+
+/* ── Navegación ────────────────────────────────────────────────────────────── */
+.nav-side { flex: 1; }
+.nav-links { display: flex; align-items: center; }
+.nav-search-box { width: 140px; }
+.nav-search-box.is-focused { width: 220px; }
+.nav-input { font-size: 12px; }
+.nav-toggle { display: none; }
+.nav-menu { display: none; }
+
+@media (max-width: 999px) {
+  .nav-bar { gap: 12px; }
+  .nav-side { flex: 0 0 auto; }
+  .nav-side.nav-actions { flex: 1; min-width: 0; }
+  .nav-links { display: none; }
+  .nav-search { flex: 1; min-width: 0; max-width: 360px; }
+  .nav-search-box, .nav-search-box.is-focused { width: 100%; height: 40px !important; }
+  .nav-list { height: 40px !important; flex-shrink: 0; }
+  .nav-toggle {
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 40px; height: 40px; border-radius: var(--radius-full); cursor: pointer;
+    background: var(--surface2); border: 1px solid var(--border); color: var(--text);
+  }
+  .nav-menu {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    position: absolute; top: 62px; left: 0; right: 0;
+    max-height: calc(100dvh - 62px); overflow-y: auto;
+    padding: 12px var(--page-pad) 20px;
+    background: rgba(8,7,13,0.97); border-bottom: 1px solid var(--border2);
+  }
+  .nav-menu a {
+    display: flex; align-items: center; min-height: 46px; padding: 0 14px;
+    border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border);
+    color: var(--muted2); font-size: 14px; font-weight: 600; text-decoration: none;
+  }
+  .nav-menu a[aria-current="page"] { color: var(--text); border-color: var(--violet); }
+}
+
+@media (max-width: 599px) {
+  .logo-mark > span:last-child { display: none; }
+  .nav-list { width: 40px; padding: 0 !important; justify-content: center; }
+  .nav-list-label { display: none; }
+}
+
+/* ── Filtros ───────────────────────────────────────────────────────────────── */
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.filter-groups { display: flex; flex-wrap: wrap; gap: 20px 24px; }
+.filter-groups > * { min-width: 0; max-width: 100%; }
+
+@media (max-width: 767px) {
+  .chip-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+  .filter-groups { flex-direction: column; }
+}
+
+/* ── Carruseles y miniaturas ───────────────────────────────────────────────── */
+.hero-thumbs { overflow-x: auto; }
+
+/* ── Episodios ─────────────────────────────────────────────────────────────── */
+@media (max-width: 599px) {
+  .episode-row { --still-w: calc(100% - 34px); flex-wrap: wrap; gap: 8px 12px !important; }
+  .episode-num { width: 22px !important; }
+  .episode-info { flex-basis: 100% !important; }
+}
+
+/* ── Pantallas táctiles ────────────────────────────────────────────────────── */
+@media (hover: none) and (pointer: coarse) {
+  /* Se desliza con el dedo: las flechas de desplazamiento sobran. */
+  .scroll-controls { display: none !important; }
+  .chip-row button { min-height: 36px; }
+  /* Menos de 16px hace que iOS amplíe la página al escribir. */
+  .nav-input { font-size: 16px; }
 }

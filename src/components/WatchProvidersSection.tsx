@@ -42,7 +42,7 @@ export default function WatchProvidersSection({ providers, tmdbLink }: Props) {
           color: 'var(--muted)', fontSize: 12, fontWeight: 600,
           padding: '8px 14px', borderRadius: 8, textDecoration: 'none',
         }}>
-          Consultar disponibilidad en JustWatch ↗
+          Consultar disponibilidad en JustWatch
         </a>
       </div>
     )
@@ -70,7 +70,7 @@ export default function WatchProvidersSection({ providers, tmdbLink }: Props) {
             rel="noopener noreferrer"
             style={{ fontSize: 10, color: 'var(--muted)', textDecoration: 'none' }}
           >
-            JustWatch ↗
+            JustWatch
           </a>
         )}
       </div>

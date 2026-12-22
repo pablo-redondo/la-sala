@@ -94,7 +94,7 @@ export default async function TmdbMoviePage({ params }: { params: Promise<{ id: 
 
       <div className="page-inner" style={{ marginTop: -380, position: 'relative', zIndex: 10 }}>
 
-        <Link href="/discover" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'rgba(255,255,255,0.62)', fontSize: 12, fontWeight: 600, textDecoration: 'none', marginBottom: 20 }}>← Descubrir</Link>
+        <Link href="/discover" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'rgba(255,255,255,0.62)', fontSize: 12, fontWeight: 600, textDecoration: 'none', marginBottom: 20 }}>Volver a Descubrir</Link>
 
         {/* Hero row */}
         <div style={{ display: 'flex', gap: 28, alignItems: 'flex-end' }} className="hero-row">
@@ -140,7 +140,7 @@ export default async function TmdbMoviePage({ params }: { params: Promise<{ id: 
               {trailerKey && <TrailerButton videoKey={trailerKey} />}
               <TmdbWatchlistButton tmdbId={movie.id} type="movie" title={movie.title} posterPath={movie.poster_path} year={movie.release_date?.slice(0, 4) ?? ''} rating={movie.vote_average > 0 ? movie.vote_average : null} />
               {movie.imdb_id && (
-                <Link href={`https://www.imdb.com/title/${movie.imdb_id}/`} target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border2)', color: 'rgba(255,255,255,0.8)', fontSize: 12, fontWeight: 700, padding: '9px 16px', borderRadius: 'var(--radius)', textDecoration: 'none' }}>IMDb ↗</Link>
+                <Link href={`https://www.imdb.com/title/${movie.imdb_id}/`} target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border2)', color: 'rgba(255,255,255,0.8)', fontSize: 12, fontWeight: 700, padding: '9px 16px', borderRadius: 'var(--radius)', textDecoration: 'none' }}>IMDb</Link>
               )}
             </div>
           </div>
@@ -169,7 +169,7 @@ export default async function TmdbMoviePage({ params }: { params: Promise<{ id: 
                 <p style={{ fontSize: 9, fontWeight: 800, color: 'var(--violet)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 3 }}>Parte de la saga</p>
                 <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>{movie.belongs_to_collection.name}</p>
               </div>
-              <span style={{ color: 'var(--text)', fontSize: 12, fontWeight: 600 }}>Ver saga →</span>
+              <span style={{ color: 'var(--text)', fontSize: 12, fontWeight: 600 }}>Ver saga</span>
             </Link>
           )}
 

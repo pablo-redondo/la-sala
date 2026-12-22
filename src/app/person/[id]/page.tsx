@@ -165,7 +165,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
                   background: 'rgba(255,255,255,0.06)', border: '1px solid var(--border2)',
                   color: 'var(--muted2)', fontSize: 12, fontWeight: 700,
                   padding: '6px 14px', borderRadius: 'var(--radius)', textDecoration: 'none',
-                }}>IMDb ↗</Link>
+                }}>IMDb</Link>
               )}
             </div>
           </div>

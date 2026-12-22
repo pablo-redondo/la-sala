@@ -161,20 +161,19 @@ export default function TmdbCarousel({ items, title, subtitle, type, viewAllHref
                 color: 'var(--text)',
                 letterSpacing: '-0.02em',
                 lineHeight: 1.15,
-                whiteSpace: 'nowrap',
               }}>{title}</h2>
             </div>
 
             <div style={{ display: 'flex', gap: 4, flexShrink: 0, alignItems: 'center', paddingBottom: 2 }}>
               {viewAllHref && (
                 <Link href={viewAllHref} className="view-all-link" style={{ fontSize: 11, color: 'var(--muted2)', textDecoration: 'none', fontWeight: 600, marginRight: 8, whiteSpace: 'nowrap', transition: 'color .15s' }}>
-                  Ver todo →
+                  Ver todo
                 </Link>
               )}
               {(['←', '→'] as const).map((arrow, i) => {
                 const active = i === 0 ? canLeft : canRight
                 return (
-                  <button key={arrow} onClick={() => scroll(i === 0 ? 'left' : 'right')} disabled={!active} className="carousel-arrow"
+                  <button key={arrow} onClick={() => scroll(i === 0 ? 'left' : 'right')} disabled={!active} className="carousel-arrow scroll-controls"
                     style={{
                       width: 28, height: 28, borderRadius: '50%',
                       border: '1px solid var(--border)',
@@ -201,7 +200,7 @@ export default function TmdbCarousel({ items, title, subtitle, type, viewAllHref
             width: 'max-content',
           }}>
             {items.map(item => (
-              <div key={item.id} style={{ flexShrink: 0, width: 'clamp(120px, 9.5vw, 155px)' }}>
+              <div key={item.id} style={{ flexShrink: 0, width: 'var(--card-w)' }}>
                 <TmdbCard item={item} type={type} />
               </div>
             ))}

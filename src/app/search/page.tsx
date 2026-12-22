@@ -125,7 +125,7 @@ export default async function SearchPage({
             <p style={{ fontSize: 17, fontWeight: 700, color: 'var(--text)', marginBottom: 8 }}>Sin resultados</p>
             <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 24 }}>No encontramos nada para &ldquo;{q}&rdquo;. Prueba con otro término.</p>
             <Link href="/" className="btn-ghost" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--muted2)', fontSize: 12, fontWeight: 700, padding: '8px 18px', borderRadius: 'var(--radius)', textDecoration: 'none' }}>
-              ← Inicio
+              Volver al inicio
             </Link>
           </div>
         ) : (
