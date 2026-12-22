@@ -1,31 +1,27 @@
 'use client'
 
+import { useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useCallback } from 'react'
 import type { TmdbGenre } from '@/services/tmdb'
+import { PROVIDERS } from '@/lib/providers'
 
-type Props = {
-  genres: TmdbGenre[]
-  tvGenres: TmdbGenre[]
-}
+type Option = { value: string; label: string }
 
-const SORT_OPTIONS = [
+const SORT: Option[] = [
   { value: 'popularity.desc', label: 'Más populares' },
   { value: 'vote_average.desc', label: 'Mejor valoradas' },
   { value: 'primary_release_date.desc', label: 'Más recientes' },
   { value: 'revenue.desc', label: 'Mayor recaudación' },
 ]
-
-const RATING_OPTIONS = [
-  { value: '', label: 'Cualquier nota' },
-  { value: '6', label: '6+ buena' },
-  { value: '7', label: '7+ muy buena' },
-  { value: '8', label: '8+ excelente' },
-  { value: '9', label: '9+ obra maestra' },
+const RATING: Option[] = [
+  { value: '', label: 'Cualquiera' },
+  { value: '6', label: '6 o más' },
+  { value: '7', label: '7 o más' },
+  { value: '8', label: '8 o más' },
+  { value: '9', label: '9 o más' },
 ]
-
-const YEAR_OPTIONS = [
-  { value: '', label: 'Cualquier año' },
+const YEAR: Option[] = [
+  { value: '', label: 'Cualquiera' },
   { value: '2025', label: '2025' },
   { value: '2024', label: '2024' },
   { value: '2023', label: '2023' },
@@ -38,105 +34,50 @@ const YEAR_OPTIONS = [
   { value: '1980', label: 'Antes de 1990' },
 ]
 
-export default function DiscoverFilters({ genres, tvGenres }: Props) {
+export default function DiscoverFilters({ genres, tvGenres }: { genres: TmdbGenre[]; tvGenres: TmdbGenre[] }) {
+  const [open, setOpen] = useState(false)
   const router = useRouter()
   const sp = useSearchParams()
+  const type = sp.get('type') === 'tv' ? 'tv' : 'movie'
 
-  const type = sp.get('type') ?? 'movie'
-  const genre = sp.get('genre') ?? ''
-  const sort = sp.get('sort') ?? 'popularity.desc'
-  const rating = sp.get('rating') ?? ''
-  const year = sp.get('year') ?? ''
+  const active = ['genre', 'sort', 'rating', 'provider', 'year'].filter(k => sp.get(k)).length
 
-  const update = useCallback((key: string, value: string) => {
+  function update(key: string, value: string) {
     const params = new URLSearchParams(sp.toString())
     if (value) params.set(key, value)
     else params.delete(key)
     params.delete('page')
-    router.push(`/discover?${params.toString()}`)
-  }, [router, sp])
+    // Los géneros de películas y series tienen identificadores distintos.
+    if (key === 'type') params.delete('genre')
+    router.push(`/discover?${params}`, { scroll: false })
+  }
 
-  const activeGenres = type === 'tv' ? tvGenres : genres
-
-  const chip = (active: boolean) => ({
-    fontSize: 12, fontWeight: 600, padding: '6px 14px', borderRadius: 999, cursor: 'pointer' as const,
-    border: `1px solid ${active ? 'rgba(139,92,246,0.5)' : 'var(--border)'}`,
-    background: active ? 'rgba(139,92,246,0.15)' : 'var(--surface2)',
-    color: active ? 'var(--text)' : 'var(--muted)',
-    boxShadow: active ? '0 0 0 1px rgba(139,92,246,0.15), 0 4px 16px -4px rgba(139,92,246,0.4)' : 'none',
-    transition: 'all .2s var(--ease-out)',
-    flexShrink: 0 as const,
-    whiteSpace: 'nowrap' as const,
-  })
-
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-
-      {/* Type toggle */}
-      <div style={{ display: 'flex', gap: 0, background: 'var(--surface2)', borderRadius: 10, padding: 3, width: 'fit-content', border: '1px solid var(--border)' }}>
-        {(['movie', 'tv'] as const).map(t => (
-          <button key={t} onClick={() => update('type', t)} style={{
-            background: type === t ? 'var(--surface)' : 'transparent',
-            border: type === t ? '1px solid var(--border)' : '1px solid transparent',
-            color: type === t ? 'var(--text)' : 'var(--muted)',
-            fontSize: 13, fontWeight: type === t ? 700 : 500,
-            padding: '7px 20px', borderRadius: 8, cursor: 'pointer',
-            transition: 'all .15s',
-          }}>
-            {t === 'movie' ? 'Películas' : 'Series'}
-          </button>
+  const group = (legend: string, key: string, options: Option[], fallback = '') => (
+    <fieldset>
+      <legend>{legend}</legend>
+      <div className="options">
+        {options.map(o => (
+          <button key={o.value} type="button" aria-pressed={(sp.get(key) ?? fallback) === o.value} onClick={() => update(key, o.value)}>{o.label}</button>
         ))}
       </div>
+    </fieldset>
+  )
 
-      {/* Genres */}
-      <div>
-        <p style={{ fontSize: 10, fontWeight: 800, color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>Género</p>
-        <div className="chip-row scrollbar-hide">
-          <button onClick={() => update('genre', '')} style={chip(!genre)}>Todos</button>
-          {activeGenres.map(g => (
-            <button key={g.id} onClick={() => update('genre', String(g.id))} style={chip(genre === String(g.id))}>
-              {g.name}
-            </button>
-          ))}
-        </div>
+  return (
+    <div className="filters">
+      <div className="kind" role="group" aria-label="Tipo">
+        <button type="button" aria-pressed={type === 'movie'} onClick={() => update('type', 'movie')}>Películas</button>
+        <button type="button" aria-pressed={type === 'tv'} onClick={() => update('type', 'tv')}>Series</button>
       </div>
-
-      <div className="filter-groups">
-        {/* Sort */}
-        <div>
-          <p style={{ fontSize: 10, fontWeight: 800, color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>Ordenar por</p>
-          <div className="chip-row scrollbar-hide">
-            {SORT_OPTIONS.map(o => (
-              <button key={o.value} onClick={() => update('sort', o.value)} style={chip(sort === o.value)}>
-                {o.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Rating */}
-        <div>
-          <p style={{ fontSize: 10, fontWeight: 800, color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>Nota mínima</p>
-          <div className="chip-row scrollbar-hide">
-            {RATING_OPTIONS.map(o => (
-              <button key={o.value} onClick={() => update('rating', o.value)} style={chip(rating === o.value)}>
-                {o.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Year */}
-        <div>
-          <p style={{ fontSize: 10, fontWeight: 800, color: 'var(--muted)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>Año</p>
-          <div className="chip-row scrollbar-hide">
-            {YEAR_OPTIONS.map(o => (
-              <button key={o.value} onClick={() => update('year', o.value)} style={chip(year === o.value)}>
-                {o.label}
-              </button>
-            ))}
-          </div>
-        </div>
+      <button type="button" className="button filters-toggle" aria-expanded={open} aria-controls="filter-groups" onClick={() => setOpen(!open)}>
+        {open ? 'Ocultar filtros' : active ? `Filtros (${active})` : 'Filtros'}
+      </button>
+      <div id="filter-groups" className={`filter-groups${open ? ' is-open' : ''}`}>
+        {group('Género', 'genre', [{ value: '', label: 'Todos' }, ...(type === 'tv' ? tvGenres : genres).map(g => ({ value: String(g.id), label: g.name }))])}
+        {group('Orden', 'sort', type === 'tv' ? SORT.slice(0, 2) : SORT, 'popularity.desc')}
+        {group('Nota', 'rating', RATING)}
+        {group('Plataforma', 'provider', [{ value: '', label: 'Todas' }, ...PROVIDERS.map(p => ({ value: p.id, label: p.name }))])}
+        {type === 'movie' && group('Año', 'year', YEAR)}
       </div>
     </div>
   )

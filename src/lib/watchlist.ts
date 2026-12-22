@@ -1,6 +1,7 @@
+import { writeList } from '@/lib/use-watchlist'
 import type { OmdbDetail } from '@/types/omdb'
 
-const KEY = 'lasala_watchlist'
+export const KEY = 'lasala_watchlist'
 
 export function getWatchlist(): OmdbDetail[] {
   if (typeof window === 'undefined') return []
@@ -14,13 +15,13 @@ export function getWatchlist(): OmdbDetail[] {
 export function addToWatchlist(movie: OmdbDetail): void {
   const list = getWatchlist()
   if (!list.find((m) => m.imdbID === movie.imdbID)) {
-    localStorage.setItem(KEY, JSON.stringify([...list, movie]))
+    writeList(KEY, [...list, movie])
   }
 }
 
 export function removeFromWatchlist(id: string): void {
   const list = getWatchlist().filter((m) => m.imdbID !== id)
-  localStorage.setItem(KEY, JSON.stringify(list))
+  writeList(KEY, list)
 }
 
 export function isInWatchlist(id: string): boolean {
