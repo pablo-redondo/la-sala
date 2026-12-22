@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Package manager: `pnpm` (this repo has a `pnpm-workspace.yaml`; a `package-lock.json` also exists but `pnpm-lock.yaml` is the one that matters).
+Package manager: `pnpm`.
 
 ```bash
 pnpm install       # first run — node_modules is not checked in
@@ -14,13 +14,14 @@ pnpm dev           # start dev server on http://localhost:3000
 pnpm build         # production build
 pnpm start         # run a production build
 pnpm lint          # eslint (flat config, eslint-config-next core-web-vitals + typescript)
+pnpm test          # node --test, no extra dependencies (needs Node 22.18+ to import .ts)
 ```
 
-There is no test suite configured in this repo.
+Tests live in `tests/` and cover the pure logic: page cache lifetimes, title layout and ID validation. GitHub Actions runs lint, tests and build.
 
 ### Required environment variables
 
-Set these in `.env.local` (no `.env.example` exists yet):
+Copy `.env.example` to `.env.local` and set:
 
 - `TMDB_API_KEY` — required for all TMDB-backed routes/services.
 - `TMDB_BASE_URL` — optional, defaults to `https://api.themoviedb.org/3`.

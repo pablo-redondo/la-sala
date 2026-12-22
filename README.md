@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# La Sala
 
-## Getting Started
+[![CI](https://github.com/pablo-redondo/la-sala/actions/workflows/ci.yml/badge.svg)](https://github.com/pablo-redondo/la-sala/actions/workflows/ci.yml)
 
-First, run the development server:
+Buscador de cine y series que te dice dónde ver cada título en España. La idea del
+diseño es una sala de cine a oscuras: el color de cada página sale del póster de la
+película que estás mirando.
+
+**Demo:** [la-sala.pablo-redondo.dev](https://la-sala.pablo-redondo.dev)
+
+![Portada con la película de la semana a toda pantalla](docs/capturas/portada.webp)
+
+| Descubrir | Ficha |
+|---|---|
+| ![Filtros por género, año, nota y plataforma](docs/capturas/2.webp) | ![Ficha de una película](docs/capturas/3.webp) |
+
+## Qué hace
+
+- Fichas de películas, series, temporadas, sagas y personas, con reparto y tráiler.
+- En qué plataformas está cada título en España, y si es por suscripción, alquiler o compra.
+- Descubrir por género, año, nota mínima y plataforma.
+- Cartelera, próximos estrenos y las mejor valoradas.
+- Mi lista, guardada en el navegador. No hay cuentas ni base de datos.
+
+## Con qué está hecho
+
+- **Next.js 16** (App Router) y **React 19**, con **TypeScript**
+- **Tailwind CSS v4** y CSS propio
+- **API de TMDB** para casi todo, y OMDb para las notas de las fichas con código de IMDb
+- **Cloudflare Workers** con OpenNext
+
+## Lo que más me costó
+
+### Que cupiera en el plan gratuito de Cloudflare
+
+Ese plan da 10 ms de CPU por petición, y pintar una página gasta bastante más. La
+solución está en [`worker/`](./worker): un Worker propio envuelve al de OpenNext y guarda
+la página ya hecha. Las fichas se guardan un día y las portadas y listas, una hora.
+
+El problema de guardar páginas es guardar una rota. Si TMDB falla mientras se pinta, la
+página sale con huecos, y nadie quiere servir eso durante un día. Por eso cada llamada
+que falla marca la petición, y una página marcada no se guarda.
+
+### Títulos que llenan el ancho sin JavaScript
+
+Cada título se reparte en líneas y cada línea se estira o se comprime hasta llenar el
+hueco, como en un cartel. Archivo es una fuente variable con eje de anchura, así que se
+puede hacer sin deformar las letras. El cálculo se hace en el servidor con las medidas
+reales de cada letra ([`src/lib/lockup.ts`](./src/lib/lockup.ts)), así que la página llega
+ya compuesta y nada salta al cargar.
+
+### Un color distinto por película
+
+Toda la paleta sale de dos números, tono e intensidad, en `oklch`. Un componente lee el
+color dominante del póster y cambia esos dos valores. El resto de colores se recalcula
+solo.
+
+## En local
+
+Hacen falta Node 22.18 o superior, pnpm y una clave gratuita de
+[TMDB](https://www.themoviedb.org/settings/api).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+cp .env.example .env.local   # y pon tu TMDB_API_KEY
+pnpm dev                     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Comando | Qué hace |
+|---|---|
+| `pnpm lint` | ESLint |
+| `pnpm test` | Tests de la caché, los títulos y la validación de identificadores |
+| `pnpm build` | Build de producción |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Estructura
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/app/          rutas
+src/components/   piezas de la interfaz
+src/services/     llamadas a TMDB y OMDb, con tipos
+src/lib/          títulos, listas del navegador, colores y formatos
+worker/           qué páginas se guardan y cuánto tiempo
+tests/            tests con el ejecutor de Node
+```
 
-## Learn More
+Cada push a `master` se publica en Cloudflare.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Los datos y las imágenes son de [TMDB](https://www.themoviedb.org), y la disponibilidad
+en plataformas, de JustWatch. Este proyecto usa la API de TMDB, pero TMDB no lo avala ni
+lo certifica.
