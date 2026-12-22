@@ -1,3 +1,8 @@
+User-agent: Reflectionbot
+User-agent: ClaudeBot
+User-agent: GPTBot
+Disallow: /
+
 User-agent: *
 Allow: /
 Disallow: /search
