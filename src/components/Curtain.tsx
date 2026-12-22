@@ -27,7 +27,7 @@ export default function Curtain({ items }: { items: Media[] }) {
                 <Lockup text={item.title} as="h2" maxHeight={0.42} />
                 <p className="fold-text">{item.overview}</p>
                 <div className="actions">
-                  <Link href={item.href} className="ticket">Ver ficha</Link>
+                  <Link prefetch={false} href={item.href} className="ticket">Ver ficha</Link>
                   <TmdbWatchlistButton tmdbId={Number(item.id)} type={item.kind} title={item.title}
                     posterPath={item.poster} year={item.year} rating={item.rating} />
                   <span className="fold-meta">

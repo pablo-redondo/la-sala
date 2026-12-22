@@ -72,7 +72,7 @@ export default async function DiscoverPage({ searchParams }: { searchParams: Pro
             <div className="empty">
               <h2>Nada encaja con estos filtros</h2>
               <p className="lede">Prueba a quitar alguno, por ejemplo la nota o el año.</p>
-              <Link href={`/discover?type=${type}`} className="button">Quitar filtros</Link>
+              <Link prefetch={false} href={`/discover?type=${type}`} className="button">Quitar filtros</Link>
             </div>
           ) : (
             <div className="grid-posters">{results.map(m => <Poster key={m.id} item={m} />)}</div>
