@@ -40,7 +40,7 @@ The app was originally built on OMDb (keyed by IMDb ID, e.g. `tt1375666`) and is
 
 ### Two parallel watchlists
 
-Same split applies to the watchlist feature — both persist to `localStorage` client-side (no backend/DB in this project) and are not reconciled:
+Same split applies to the watchlist feature — both persist to `localStorage` client-side (no backend/DB in this project) and are not reconciled. Components read both through `useStoredList` in `src/lib/use-watchlist.ts`, and writes go through `writeList` so every reader updates:
 
 - `src/lib/watchlist.ts` — key `lasala_watchlist`, stores full `OmdbDetail` objects keyed by `imdbID`. Used with `WatchlistButton.tsx` / `WatchlistClient.tsx`.
 - `src/lib/tmdb-watchlist.ts` — key `tmdb_watchlist`, stores lightweight `TmdbWatchlistItem` objects keyed by `(tmdbId, type)`. Used with `TmdbWatchlistButton.tsx`.
@@ -51,7 +51,12 @@ Both TMDB (`image.tmdb.org`) and OMDb (`m.media-amazon.com`) poster URLs are whi
 
 ### Styling
 
-Tailwind v4 (`@import "tailwindcss"` in `src/app/globals.css`, no `tailwind.config` file) layered with a hand-rolled CSS custom-property design system defined in `:root` in `globals.css` — a "warm cinema" dark palette (`--bg`, `--surface*`, `--accent`, `--text*`) plus three custom fonts loaded via `next/font/google` in `src/app/layout.tsx` (Bebas Neue, Playfair Display, Space Grotesk, exposed as `--font-bebas`/`--font-playfair`/`--font-space`). Prefer the existing CSS variables over new hardcoded colors/fonts.
+Tailwind v4 is imported in `src/app/globals.css`, but the UI is written as plain semantic classes in that file. The concept is a cinema room lit by whatever film you are looking at:
+
+- **Colour**: the whole palette (`--bg`, `--surface`, `--light`, `--slab`, `--ink`, `--text`…) derives from two variables, `--h` (hue) and `--c` (chroma), in oklch. `RoomLight.tsx` sets them on `<html>` from the dominant colour of a poster: `data-light-base="url"` fixes the page's light, `data-light="url"` changes it on hover/focus. Add the `tone` class to override `--h`/`--c` inside a block. Never hardcode colours.
+- **Type**: one variable font, Archivo, using its width axis (62–125). `src/lib/lockup.ts` holds real glyph widths (weight 850) and computes on the server the size and stretch that make each title line fill its container (`Lockup`, `TitleWall`). If the font or weight changes, regenerate those tables.
+- **Building blocks**: `Curtain` (home hero), `Shelf` (curved poster row, CSS scroll-driven animation), `Rooms` (genres), `TitleWall`, `Feature` (header of all four detail pages), `Poster`. Cards take the `Media` type from `src/lib/media.ts`; convert TMDB results with `toMedia`/`toMediaList`.
+- No arrows in buttons or links (explicit preference of the owner).
 
 ### Data fetching pattern
 

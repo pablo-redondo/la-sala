@@ -1,5 +1,7 @@
 'use client'
 
+import { writeList } from '@/lib/use-watchlist'
+
 export type TmdbWatchlistItem = {
   tmdbId: number
   type: 'movie' | 'tv'
@@ -10,7 +12,7 @@ export type TmdbWatchlistItem = {
   addedAt: number
 }
 
-const STORAGE_KEY = 'tmdb_watchlist'
+export const STORAGE_KEY = 'tmdb_watchlist'
 
 function load(): TmdbWatchlistItem[] {
   if (typeof window === 'undefined') return []
@@ -22,7 +24,7 @@ function load(): TmdbWatchlistItem[] {
 }
 
 function save(items: TmdbWatchlistItem[]) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
+  writeList(STORAGE_KEY, items)
 }
 
 export function getTmdbWatchlist(): TmdbWatchlistItem[] {
