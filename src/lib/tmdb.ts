@@ -1,3 +1,5 @@
+import { markDegraded } from '@/lib/degraded'
+
 export const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p'
 
 export function getPosterUrl(path: string | null, size: 'w185' | 'w342' | 'w500' | 'w780' | 'original' = 'w500') {
@@ -19,9 +21,15 @@ async function tmdbFetch<T>(endpoint: string, params?: Record<string, string>): 
     Object.entries(params).forEach(([key, value]) => url.searchParams.set(key, value))
   }
 
-  const res = await fetch(url.toString(), { next: { revalidate: 3600 } })
-  if (!res.ok) throw new Error(`TMDB error: ${res.status}`)
-  return res.json()
+  try {
+    const res = await fetch(url.toString(), { next: { revalidate: 3600 } })
+    if (res.ok) return await res.json()
+    throw new Error(`TMDB error: ${res.status}`)
+  } catch (error) {
+    // Un 404 es una respuesta válida: ese título no existe.
+    if (!(error instanceof Error && error.message === 'TMDB error: 404')) markDegraded()
+    throw error
+  }
 }
 
 export default tmdbFetch

@@ -1,4 +1,5 @@
 import Lockup from '@/components/Lockup'
+import MotionToggle from '@/components/MotionToggle'
 
 export default function Footer() {
   return (
@@ -9,6 +10,7 @@ export default function Footer() {
         <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer">TMDB</a> y{' '}
         <a href="https://www.omdbapi.com" target="_blank" rel="noopener noreferrer">OMDb</a>.
       </p>
+      <MotionToggle />
     </footer>
   )
 }

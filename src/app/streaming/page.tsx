@@ -2,6 +2,7 @@ export const revalidate = 3600
 
 import Link from 'next/link'
 import { discoverMovies, discoverTV } from '@/services/tmdb'
+import Drift from '@/components/Drift'
 import Lockup from '@/components/Lockup'
 import Poster from '@/components/Poster'
 import { hueStyle } from '@/components/DetailSections'
@@ -35,9 +36,9 @@ export default async function StreamingPage() {
             <h2>{provider.name}</h2>
             <Link href={`/discover?type=movie&provider=${provider.id}`} prefetch={false} className="text-link">Ver todo su catálogo</Link>
           </div>
-          <ul className="shelf-row">
+          <Drift className="shelf-row">
             {items.map(item => <li key={`${item.kind}-${item.id}`}><Poster item={item} showKind /></li>)}
-          </ul>
+          </Drift>
         </section>
       ))}
     </>

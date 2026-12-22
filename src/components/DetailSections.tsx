@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import Drift from '@/components/Drift'
 import Lockup from '@/components/Lockup'
 import type { TmdbImageEntry, TmdbReview } from '@/services/tmdb'
 import { formatDate } from '@/lib/media'
@@ -11,13 +12,13 @@ export function Gallery({ images, limit = 10 }: { images?: TmdbImageEntry[]; lim
   return (
     <section>
       <div className="section-head wrap"><h2>Fotogramas</h2></div>
-      <ul className="strip">
+      <Drift className="strip">
         {best.map(img => (
           <li key={img.file_path} className="still">
             <Image src={`https://image.tmdb.org/t/p/w780${img.file_path}`} alt="" fill sizes="760px" />
           </li>
         ))}
-      </ul>
+      </Drift>
     </section>
   )
 }

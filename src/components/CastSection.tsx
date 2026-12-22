@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import Drift from '@/components/Drift'
 import type { TmdbCastMember } from '@/services/tmdb'
 import { getPosterUrl } from '@/lib/tmdb'
 
@@ -8,7 +9,7 @@ export default function CastSection({ cast }: { cast: TmdbCastMember[] }) {
   return (
     <section>
       <div className="section-head wrap"><h2>Reparto</h2></div>
-      <ul className="strip">
+      <Drift className="strip">
         {cast.map(member => {
           const photo = getPosterUrl(member.profile_path, 'w342')
           return (
@@ -23,7 +24,7 @@ export default function CastSection({ cast }: { cast: TmdbCastMember[] }) {
             </li>
           )
         })}
-      </ul>
+      </Drift>
     </section>
   )
 }

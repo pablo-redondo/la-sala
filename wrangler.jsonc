@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "la-sala",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "la-sala" }],
+  "images": { "binding": "IMAGES" },
+  // Workers Cache: las páginas guardadas se sirven sin ejecutar el Worker, así que no gastan CPU.
+  // Qué se guarda y cuánto tiempo lo decide worker/index.mjs.
+  "cache": { "enabled": true },
+  "observability": { "enabled": true }
+}

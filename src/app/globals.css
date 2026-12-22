@@ -139,7 +139,8 @@ dialog::backdrop { background: oklch(8% .01 0 / .78); }
 
 .footer { padding-block: var(--gap) 40px; color: var(--text2); display: grid; gap: 20px; }
 .footer .lockup { color: var(--surface); transition: color .9s; }
-.footer a { text-decoration: underline; text-underline-offset: .25em; }
+.motion-toggle { justify-self: start; min-height: 44px; }
+.footer a, .motion-toggle { text-decoration: underline; text-underline-offset: .25em; }
 
 /* ── Portada: el telón ───────────────────────────────────────────────────────── */
 .curtain {
@@ -193,17 +194,23 @@ dialog::backdrop { background: oklch(8% .01 0 / .78); }
 .grid-posters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(140px, 13vw, 210px)), 1fr)); gap: clamp(24px, 2.6vw, 40px) clamp(12px, 1.4vw, 22px); }
 @media (max-width: 479px) { .grid-posters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+/* ── Fila que avanza sola (Drift) ────────────────────────────────────────────── */
+.drift { position: relative; display: flex; gap: var(--gap-x); overflow-x: auto; overflow-y: hidden; padding-inline: var(--edge); scroll-padding-inline: var(--edge); scrollbar-width: none; }
+.drift::-webkit-scrollbar { display: none; }
+.drift ul { display: flex; gap: var(--gap-x); flex: none; }
+.drift li { flex: none; }
+.drift.is-dragging { cursor: grabbing; user-select: none; }
+.drift.is-dragging a { pointer-events: none; }
+
 /* ── Balda curva ─────────────────────────────────────────────────────────────── */
 .shelf-row {
   --w: clamp(136px, 12vw, 196px);
-  display: flex; gap: clamp(12px, 1.3vw, 22px); overflow-x: auto; overflow-y: hidden;
-  padding: 26px var(--edge) 22px; margin-top: -26px; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge);
-  scrollbar-color: var(--surface2) transparent; scrollbar-width: thin;
+  --gap-x: clamp(12px, 1.3vw, 22px);
+  padding-block: 26px 22px; margin-top: -26px;
 }
 .shelf-large .shelf-row { --w: clamp(200px, 20vw, 330px); }
-.shelf-row > li { flex: 0 0 var(--w); scroll-snap-align: start; }
+.shelf-row li { width: var(--w); }
 .shelf-large .poster-title { font-size: 19px; }
-@media (hover: none) { .shelf-row, .strip { scrollbar-width: none; } }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -275,8 +282,7 @@ dialog::backdrop { background: oklch(8% .01 0 / .78); }
   .sheet-poster { display: none; }
 }
 
-.strip { display: flex; gap: clamp(8px, 1vw, 16px); overflow-x: auto; padding: 4px var(--edge) 18px; scrollbar-color: var(--surface2) transparent; scrollbar-width: thin; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); }
-.strip > * { flex: none; scroll-snap-align: start; }
+.strip { --gap-x: clamp(8px, 1vw, 16px); padding-block: 4px 18px; }
 .still { position: relative; width: min(84vw, 760px); aspect-ratio: 16/9; background: var(--surface); }
 .still img, .face-img img, .season-img img, .photo img { object-fit: cover; }
 .face { width: clamp(128px, 12vw, 190px); }
@@ -364,7 +370,7 @@ dialog::backdrop { background: oklch(8% .01 0 / .78); }
 .platform { background: var(--slab); color: var(--text); padding-block: clamp(28px, 4vw, 60px) clamp(16px, 2vw, 32px); }
 .platform + .platform { margin-top: 4px; }
 .platform h2 { font-size: clamp(44px, 8.6vw, 150px); font-weight: 880; font-stretch: 112%; line-height: .85; letter-spacing: -.03em; }
-.platform .shelf-row { --w: clamp(140px, 13.5vw, 220px); scrollbar-color: var(--light) transparent; }
+.platform .shelf-row { --w: clamp(140px, 13.5vw, 220px); }
 .platform .poster-meta, .platform .poster-rating { color: var(--text); }
 .platform .text-link { color: var(--text); }
 
