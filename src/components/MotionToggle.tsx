@@ -6,7 +6,7 @@ export default function MotionToggle() {
   const on = useMotion()
   return (
     <button type="button" className="motion-toggle" onClick={() => setMotion(!on)}>
-      {on ? 'Parar el movimiento de las filas' : 'Mover las filas solas'}
+      {on ? 'Parar las filas' : 'Mover las filas'}
     </button>
   )
 }
