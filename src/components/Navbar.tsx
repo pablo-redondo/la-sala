@@ -63,31 +63,31 @@ export default function Navbar() {
     <>
       <header className="top">
         <div className="wrap top-in">
-          <Link href="/" className="wordmark">La Sala</Link>
+          <Link prefetch={false} href="/" className="wordmark">La Sala</Link>
           <nav className="top-links" aria-label="Principal">
             {NAV.map(({ href, label }) => (
-              <Link key={href} href={href} aria-current={current(href)}>{label}</Link>
+              <Link key={href} prefetch={false} href={href} aria-current={current(href)}>{label}</Link>
             ))}
           </nav>
           <div className="top-tools">
             <button type="button" onClick={() => search.current?.showModal()}><Icon name="search" />Buscar</button>
-            <Link href="/watchlist" aria-current={current('/watchlist')}><Icon name="list" />Mi lista</Link>
+            <Link prefetch={false} href="/watchlist" aria-current={current('/watchlist')}><Icon name="list" />Mi lista</Link>
           </div>
         </div>
       </header>
 
       <nav className="dock" aria-label="Navegación rápida">
-        <Link href="/" aria-current={current('/')}><Icon name="home" />Inicio</Link>
-        <Link href="/discover" aria-current={current('/discover')}><Icon name="discover" />Descubrir</Link>
+        <Link prefetch={false} href="/" aria-current={current('/')}><Icon name="home" />Inicio</Link>
+        <Link prefetch={false} href="/discover" aria-current={current('/discover')}><Icon name="discover" />Descubrir</Link>
         <button type="button" onClick={() => search.current?.showModal()}><Icon name="search" />Buscar</button>
-        <Link href="/watchlist" aria-current={current('/watchlist')}><Icon name="list" />Mi lista</Link>
+        <Link prefetch={false} href="/watchlist" aria-current={current('/watchlist')}><Icon name="list" />Mi lista</Link>
         <button type="button" onClick={() => menu.current?.showModal()}><Icon name="menu" />Menú</button>
       </nav>
 
       <dialog ref={menu} className="sheet" aria-label="Menú">
         <nav>
           {NAV.map(({ href, label }) => (
-            <Link key={href} href={href} aria-current={current(href)} onClick={() => menu.current?.close()}>{label}</Link>
+            <Link key={href} prefetch={false} href={href} aria-current={current(href)} onClick={() => menu.current?.close()}>{label}</Link>
           ))}
         </nav>
         <button type="button" className="button" onClick={() => menu.current?.close()}>Cerrar</button>

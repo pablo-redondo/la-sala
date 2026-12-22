@@ -30,7 +30,7 @@ export default function Feature({ title, back, backdropUrl, posterUrl, lightUrl,
         <div className="feature-img">
           {(backdropUrl ?? posterUrl) && <Image src={(backdropUrl ?? posterUrl)!} alt="" fill priority sizes="100vw" />}
         </div>
-        <Link href={back.href} className="back">{back.label}</Link>
+        <Link prefetch={false} href={back.href} className="back">{back.label}</Link>
         <div className="wrap feature-in">
           <Lockup text={title} maxHeight={0.4} />
           <div className="facts">

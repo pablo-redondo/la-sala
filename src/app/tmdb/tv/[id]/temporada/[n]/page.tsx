@@ -20,7 +20,7 @@ export default async function SeasonPage({ params }: { params: Promise<{ id: str
   return (
     <>
       <div className="wrap page-head" data-light-base={getPosterUrl(season.poster_path ?? show?.poster_path ?? null, 'w185') ?? undefined}>
-        <p><Link href={`/tmdb/tv/${id}`} className="text-link">Volver a {show?.name ?? 'la serie'}</Link></p>
+        <p><Link prefetch={false} href={`/tmdb/tv/${id}`} className="text-link">Volver a {show?.name ?? 'la serie'}</Link></p>
         <Lockup text={season.name} maxHeight={0.18} />
         {season.overview && <p className="lede">{season.overview}</p>}
         {show && show.number_of_seasons > 1 && (

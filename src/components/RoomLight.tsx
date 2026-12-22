@@ -57,6 +57,14 @@ function readLight(img: HTMLImageElement): Light {
   }
 }
 
+/**
+ * TMDB solo envía el permiso CORS cuando se le pide: una imagen que la página ya
+ * mostró queda en caché sin él y no se podría leer. Por eso se usa otra URL.
+ */
+function samplingUrl(url: string): string {
+  return url.includes('image.tmdb.org') ? url.replace(/\/t\/p\/\w+\//, '/t/p/w92/') : `${url}?light`
+}
+
 function lightOf(url: string): Promise<Light> {
   let light = cache.get(url)
   if (!light) {
@@ -67,7 +75,7 @@ function lightOf(url: string): Promise<Light> {
         try { resolve(readLight(img)) } catch { resolve(fallbackLight(url)) }
       }
       img.onerror = () => resolve(fallbackLight(url))
-      img.src = url
+      img.src = samplingUrl(url)
     })
     cache.set(url, light)
   }

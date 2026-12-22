@@ -40,7 +40,7 @@ export default function WatchlistClient() {
       <div className="empty">
         <h2>Todavía no has guardado nada</h2>
         <p className="lede">Pulsa «Añadir a mi lista» en la ficha de una película o serie y aparecerá aquí como una entrada.</p>
-        <Link href="/discover" className="ticket">Buscar algo que ver</Link>
+        <Link prefetch={false} href="/discover" className="ticket">Buscar algo que ver</Link>
       </div>
     )
   }
