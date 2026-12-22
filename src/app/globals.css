@@ -137,10 +137,18 @@ dialog::backdrop { background: oklch(8% .01 0 / .78); }
 .trailer iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: #000; margin-top: 12px; }
 .trailer .button { margin-left: auto; display: flex; background: var(--bg); }
 
-.footer { padding-block: var(--gap) 40px; color: var(--text2); display: grid; gap: 20px; }
-.footer .lockup { color: var(--surface); transition: color .9s; }
-.motion-toggle { justify-self: start; min-height: 44px; }
-.footer a, .motion-toggle { text-decoration: underline; text-underline-offset: .25em; }
+/* El borde de arriba se curva como la pantalla. */
+.footer { margin-top: calc(var(--gap) * .35); background: var(--surface); border-radius: 50% 50% 0 0 / 18px 18px 0 0; color: var(--text2); font-size: 14px; transition: background-color .9s; }
+.footer-in { display: flex; flex-wrap: wrap; align-items: center; gap: 4px clamp(20px, 3vw, 48px); padding-block: 26px 18px; }
+.footer .wordmark { font-size: 20px; color: var(--text); }
+.footer .wordmark:hover { color: var(--light); }
+.motion-toggle { min-height: 44px; margin-left: auto; }
+.footer p a, .motion-toggle { text-decoration: underline; text-underline-offset: .25em; }
+.footer p a:hover, .motion-toggle:hover { color: var(--text); }
+@media (max-width: 767px) {
+  .footer-in { display: grid; justify-items: start; gap: 10px; padding-block: 28px 10px; }
+  .motion-toggle { margin-left: 0; }
+}
 
 /* ── Portada: el telón ───────────────────────────────────────────────────────── */
 .curtain {
