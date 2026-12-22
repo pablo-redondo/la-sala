@@ -9,7 +9,7 @@ import RoomLight from '@/components/RoomLight'
 const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo' })
 
 export const metadata: Metadata = {
-  title: 'La Sala — Descubre películas y series',
+  title: 'La Sala',
   description: 'Explora las mejores películas y series, gestiona tu watchlist y descubre tendencias.',
 }
 
