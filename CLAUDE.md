@@ -58,6 +58,14 @@ Tailwind v4 is imported in `src/app/globals.css`, but the UI is written as plain
 - **Building blocks**: `Curtain` (home hero), `Shelf` (curved poster row, CSS scroll-driven animation), `Rooms` (genres), `TitleWall`, `Feature` (header of all four detail pages), `Poster`. Cards take the `Media` type from `src/lib/media.ts`; convert TMDB results with `toMedia`/`toMediaList`.
 - No arrows in buttons or links (explicit preference of the owner).
 
+- `Drift` wraps every horizontal row (`shelf-row`, `strip`): it scrolls slowly in a loop, pauses on hover/touch/keyboard focus and can be dragged. No visible scrollbars. `src/lib/use-motion.ts` holds the on/off state (footer button, defaults to the system's reduced-motion setting).
+
+### Deployment and page cache (Cloudflare)
+
+Pushing to `master` deploys to Cloudflare Workers through OpenNext. `pnpm build` runs `scripts/build.mjs`: plain `next build` locally, the OpenNext build when `WORKERS_CI` is set.
+
+The Worker is on the Free plan (10 ms CPU per request) and rendering a page takes well over that, so **Workers Cache** (`cache.enabled` in `wrangler.jsonc`) serves saved pages without running the Worker. `worker/index.mjs` wraps the OpenNext worker and decides what is stored; `worker/cache-policy.mjs` holds the lifetimes. Only complete 200 pages are stored: `markDegraded()` (`src/lib/degraded.ts`) flags the request when TMDB/OMDb fails, so any new fetch wrapper must call it on failure. Pages are shared between visitors: never render per-user data on the server. Each deployment starts with an empty cache.
+
 ### Data fetching pattern
 
 All TMDB/OMDb calls go through `safeTmdbFetch`/`omdbFetch`-style wrappers that swallow errors and return `null` (or a `Response: 'False'` sentinel for OMDb) rather than throwing, so pages generally render empty states instead of crashing on API failures. Follow this pattern for new data-fetching helpers rather than letting fetch errors propagate to the page. Fetches use Next's `fetch(..., { next: { revalidate: 3600 } })` for time-based caching — respect that convention for new endpoints unless a route needs different freshness.

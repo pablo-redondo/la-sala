@@ -9,6 +9,7 @@ import { getPosterUrl } from '@/lib/tmdb'
 import { formatDate, toMedia } from '@/lib/media'
 import Lockup from '@/components/Lockup'
 import Poster from '@/components/Poster'
+import Drift from '@/components/Drift'
 import Shelf from '@/components/Shelf'
 
 const DEPARTMENTS: Record<string, string> = { Acting: 'Interpretación', Directing: 'Dirección', Writing: 'Guion', Production: 'Producción', Sound: 'Música y sonido', Camera: 'Fotografía' }
@@ -89,9 +90,9 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
       {photos.length > 1 && (
         <section>
           <div className="section-head wrap"><h2>Fotos</h2></div>
-          <ul className="strip">
+          <Drift className="strip">
             {photos.map(p => <li key={p.file_path} className="photo"><Image src={`https://image.tmdb.org/t/p/w342${p.file_path}`} alt="" fill sizes="230px" /></li>)}
-          </ul>
+          </Drift>
         </section>
       )}
       <Filmography title="Tras la cámara" credits={directed} />

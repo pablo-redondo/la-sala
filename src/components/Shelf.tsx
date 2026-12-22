@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Drift from '@/components/Drift'
 import Poster from '@/components/Poster'
 import type { Media } from '@/lib/media'
 
@@ -20,13 +21,13 @@ export default function Shelf({ title, items, href, linkLabel = 'Ver todo', size
         <h2>{title}</h2>
         {href && <Link href={href} prefetch={false} className="text-link">{linkLabel}</Link>}
       </div>
-      <ul className="shelf-row">
+      <Drift className="shelf-row">
         {items.map(item => (
           <li key={`${item.kind}-${item.id}`}>
             <Poster item={item} showKind={showKind} sizes={size === 'large' ? '(max-width: 640px) 60vw, 300px' : '200px'} />
           </li>
         ))}
-      </ul>
+      </Drift>
     </section>
   )
 }
