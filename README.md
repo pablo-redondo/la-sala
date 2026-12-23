@@ -1,5 +1,6 @@
 # La Sala
 
+
 [![CI](https://github.com/pablo-redondo/la-sala/actions/workflows/ci.yml/badge.svg)](https://github.com/pablo-redondo/la-sala/actions/workflows/ci.yml)
 
 Buscador de cine y series que te dice dónde ver cada título en España. La idea del
