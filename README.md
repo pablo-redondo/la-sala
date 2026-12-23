@@ -17,7 +17,8 @@ película que estás mirando.
 ## Qué hace
 
 - Fichas de películas, series, temporadas, sagas y personas, con reparto y tráiler.
-- En qué plataformas está cada título en España, y si es por suscripción, alquiler o compra.
+- En qué plataformas está cada título en España, y si es por suscripción, alquiler o
+  compra. Si no hay datos de España, enseña los de Estados Unidos y lo avisa.
 - Descubrir por género, año, nota mínima y plataforma.
 - Cartelera, próximos estrenos y las mejor valoradas.
 - Mi lista, guardada en el navegador. No hay cuentas ni base de datos.
@@ -25,8 +26,8 @@ película que estás mirando.
 ## Con qué está hecho
 
 - **Next.js 16** (App Router) y **React 19**, con **TypeScript**
-- **Tailwind CSS v4** y CSS propio
-- **API de TMDB** para casi todo, y OMDb para las notas de las fichas con código de IMDb
+- **CSS propio**, con la paleta en `oklch`. De Tailwind CSS v4 solo uso el reinicio de estilos
+- **API de TMDB**. Las fichas antiguas, las que van por código de IMDb, siguen usando OMDb
 - **Cloudflare Workers** con OpenNext
 
 ## Lo que más me costó
