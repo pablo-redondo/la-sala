@@ -32,6 +32,7 @@ export function Reviews({ reviews }: { reviews?: TmdbReview[] }) {
         {reviews.slice(0, 3).map(r => (
           <figure key={r.id}>
             <blockquote>{r.content}</blockquote>
+            {r.content.length > 420 && r.url && <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-link">Leer entera en TMDB</a>}
             <figcaption>
               {r.author}, {formatDate(r.created_at, { month: 'long', year: 'numeric' })}
               {r.author_details?.rating != null && <>. <strong>Le pone un {r.author_details.rating}</strong></>}

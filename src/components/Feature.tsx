@@ -15,6 +15,8 @@ type Props = {
   ratingNote?: string
   facts: (string | null | undefined | false)[]
   actions: ReactNode
+  /** Resumen de plataformas, junto a los botones. */
+  watch?: ReactNode
   tagline?: string
   overview?: string
   genres?: { name: string; href?: string }[]
@@ -22,7 +24,7 @@ type Props = {
 }
 
 /** Cabecera y ficha, común a películas y series de ambos catálogos. */
-export default function Feature({ title, back, backdropUrl, posterUrl, lightUrl, rating, ratingNote, facts, actions, tagline, overview, genres = [], billing = [] }: Props) {
+export default function Feature({ title, back, backdropUrl, posterUrl, lightUrl, rating, ratingNote, facts, actions, watch, tagline, overview, genres = [], billing = [] }: Props) {
   const credits = billing.filter(b => b.names.length)
   return (
     <>
@@ -39,7 +41,10 @@ export default function Feature({ title, back, backdropUrl, posterUrl, lightUrl,
             )}
             {facts.filter(Boolean).map(f => <span key={String(f)}>{f}</span>)}
           </div>
-          <div className="actions">{actions}</div>
+          <div className="feature-bar">
+            <div className="actions">{actions}</div>
+            {watch}
+          </div>
         </div>
       </header>
       <div className="wrap sheet-body">

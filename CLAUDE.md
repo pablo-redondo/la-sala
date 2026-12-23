@@ -17,7 +17,7 @@ pnpm lint          # eslint (flat config, eslint-config-next core-web-vitals + t
 pnpm test          # node --test, no extra dependencies (needs Node 22.18+ to import .ts)
 ```
 
-Tests live in `tests/` and cover the pure logic: page cache lifetimes, title layout and ID validation. GitHub Actions runs lint, tests and build.
+Tests live in `tests/` and cover the pure logic: page cache lifetimes, title layout, Discover filters and ID validation. GitHub Actions runs lint, tests and build.
 
 ### Required environment variables
 
@@ -56,8 +56,15 @@ Tailwind v4 is imported in `src/app/globals.css`, but the UI is written as plain
 
 - **Colour**: the whole palette (`--bg`, `--surface`, `--light`, `--slab`, `--ink`, `--text`…) derives from two variables, `--h` (hue) and `--c` (chroma), in oklch. `RoomLight.tsx` sets them on `<html>` from the dominant colour of a poster: `data-light-base="url"` fixes the page's light, `data-light="url"` changes it on hover/focus. Add the `tone` class to override `--h`/`--c` inside a block. Never hardcode colours.
 - **Type**: one variable font, Archivo, using its width axis (62–125). `src/lib/lockup.ts` holds real glyph widths (weight 850) and computes on the server the size and stretch that make each title line fill its container (`Lockup`, `TitleWall`). If the font or weight changes, regenerate those tables.
-- **Building blocks**: `Curtain` (home hero), `Shelf` (curved poster row, CSS scroll-driven animation), `Rooms` (genres), `TitleWall`, `Feature` (header of all four detail pages), `Poster`. Cards take the `Media` type from `src/lib/media.ts`; convert TMDB results with `toMedia`/`toMediaList`.
+- **Building blocks**: `Curtain` (home hero), `Shelf` (curved poster row, CSS scroll-driven animation), `Rooms` (genres, each one a dark room with the curved screen of the logo), `TitleWall`, `Feature` (header of all four detail pages), `Poster`. Cards take the `Media` type from `src/lib/media.ts`; convert TMDB results with `toMedia`/`toMediaList`.
 - No arrows in buttons or links (explicit preference of the owner).
+- The browser tab always says just "La Sala" (explicit preference of the owner). Detail pages set `openGraph.title` in `generateMetadata`, never `title`.
+- **Page transitions**: `PageTransition.tsx` wraps the page in React's `<ViewTransition>` (`experimental.viewTransition`). On click it adds `is-opening` to the pressed poster, which shares `view-transition-name: screen` with `.feature-img`, so the poster grows into the detail header. The name goes on at click time because the same title can appear in several rows and duplicate names cancel the transition. The old page can outlive its refs for a moment, so observers must tolerate null refs.
+- **Header**: transparent over `.curtain`, `.feature` and `.page-head`, solid on scroll (scroll-driven animation). `--under` is how far those heroes slide under it; it is unset without scroll timelines or with reduced motion, and then the header stays solid. `--dock-h` is the height of the bottom bar (0 on desktop).
+- **Where to watch** comes first on detail pages: `WatchSummary` next to the buttons, `WatchProvidersSection` (`#donde-verla`) right after the header.
+- `src/lib/filters.ts` holds the Discover options, links and active-filter chips. Links to a page that is still loading show `LinkPending`.
+- Do not add `loading.tsx`: with streaming, `notFound()` answers 200 and the Worker would cache the error page.
+- `not-found.tsx`, `error.tsx` and `opengraph-image.png` live in `src/app`. Screenshots for the README are in `docs/capturas`.
 
 - `Drift` wraps every horizontal row (`shelf-row`, `strip`): it scrolls slowly in a loop, pauses on hover/touch/keyboard focus and can be dragged. No visible scrollbars. `src/lib/use-motion.ts` holds the on/off state (footer button, defaults to the system's reduced-motion setting).
 

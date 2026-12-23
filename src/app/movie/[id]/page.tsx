@@ -13,6 +13,7 @@ import Shelf from '@/components/Shelf'
 import TrailerButton from '@/components/TrailerButton'
 import WatchlistButton from '@/components/WatchlistButton'
 import WatchProvidersSection from '@/components/WatchProvidersSection'
+import WatchSummary from '@/components/WatchSummary'
 
 /** OMDb usa 'N/A' para los datos que no tiene. */
 const known = (value?: string) => (value && value !== 'N/A' ? value : null)
@@ -48,14 +49,13 @@ export default async function MoviePage({ params }: { params: Promise<{ id: stri
           { label: 'Una película de', names: split(movie.Director).slice(0, 3) },
           { label: 'con', names: split(movie.Actors) },
         ]}
+        watch={<WatchSummary providers={tmdb?.providers} />}
         actions={<>
           {tmdb?.trailerKey && <TrailerButton videoKey={tmdb.trailerKey} />}
           <WatchlistButton movie={movie} />
           <a href={`https://www.imdb.com/title/${movie.imdbID}/`} target="_blank" rel="noopener noreferrer" className="button">IMDb</a>
         </>}
       />
-      {tmdb && <CastSection cast={tmdb.cast} />}
-      {tmdb?.collection && (tmdb.collection.parts?.length ?? 0) > 1 && <Saga id={tmdb.collection.id} name={tmdb.collection.name} />}
       <div className="wrap pair">
         {tmdb?.providers && <WatchProvidersSection providers={tmdb.providers} />}
         <Datasheet rows={[
@@ -67,6 +67,8 @@ export default async function MoviePage({ params }: { params: Promise<{ id: stri
           ['Recaudación', known(movie.BoxOffice)],
         ]} />
       </div>
+      {tmdb && <CastSection cast={tmdb.cast} />}
+      {tmdb?.collection && (tmdb.collection.parts?.length ?? 0) > 1 && <Saga id={tmdb.collection.id} name={tmdb.collection.name} />}
       <Shelf title="Si te gusta, sigue por aquí" items={toMediaList(recs, 'movie', 14)} size="large" />
     </article>
   )

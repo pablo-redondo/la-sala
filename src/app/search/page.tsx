@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { multiSearch } from '@/services/tmdb'
 import Lockup from '@/components/Lockup'
 import Poster from '@/components/Poster'
+import SearchField from '@/components/SearchField'
 import { getPosterUrl } from '@/lib/tmdb'
 import { toMedia, pageLight } from '@/lib/media'
 
@@ -33,7 +34,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     return (
       <div className="wrap page-head">
         <Lockup text="¿Qué buscas?" maxHeight={0.2} />
-        <p className="lede">Usa el buscador, o empieza por una de estas ideas.</p>
+        <SearchField />
+        <p className="lede">O empieza por una de estas ideas.</p>
         <Ideas />
       </div>
     )
@@ -46,6 +48,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       <div className="wrap page-head">
         <Lockup text={q.slice(0, 60)} maxHeight={0.24} />
         <p className="lede">No hay nada con ese nombre. Revisa cómo está escrito o prueba con el título original.</p>
+        <SearchField value={q} />
         <Ideas />
       </div>
     )
@@ -53,7 +56,10 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <div className="wrap page-head" data-light-base={pageLight([...movies.map(m => toMedia(m, 'movie')), ...tv.map(t => toMedia(t, 'tv'))])}><Lockup text={q.slice(0, 60)} maxHeight={0.24} /></div>
+      <div className="wrap page-head" data-light-base={pageLight([...movies.map(m => toMedia(m, 'movie')), ...tv.map(t => toMedia(t, 'tv'))])}>
+        <Lockup text={q.slice(0, 60)} maxHeight={0.16} />
+        <SearchField value={q} />
+      </div>
       <div className="stack">
         {movies.length > 0 && <Section title="Películas">{movies.map(m => <Poster key={m.id} item={toMedia(m, 'movie')} />)}</Section>}
         {tv.length > 0 && <Section title="Series">{tv.map(s => <Poster key={s.id} item={toMedia(s, 'tv')} />)}</Section>}

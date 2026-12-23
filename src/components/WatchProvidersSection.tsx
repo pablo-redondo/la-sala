@@ -23,7 +23,7 @@ export default function WatchProvidersSection({ providers, inSpain = true }: { p
   const hasAny = providers.flatrate?.length || providers.rent?.length || providers.buy?.length
   if (!hasAny && !providers.link) return null
   return (
-    <section>
+    <section id="donde-verla">
       <div className="section-head"><h2>Dónde verla</h2></div>
       <div className="providers">
         <Group title="Con suscripción" providers={providers.flatrate} />

@@ -22,6 +22,8 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  // Transiciones entre páginas: src/components/PageTransition.tsx.
+  experimental: { viewTransition: true },
   images: {
     // /_next/image falla en Cloudflare (OpenNext): el navegador carga las imágenes directamente del CDN.
     unoptimized: true,

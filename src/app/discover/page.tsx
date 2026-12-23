@@ -5,28 +5,10 @@ import DiscoverFilters from '@/components/DiscoverFilters'
 import Lockup from '@/components/Lockup'
 import Poster from '@/components/Poster'
 import { PROVIDERS } from '@/lib/providers'
+import { activeFilters, discoverHref, type Filters } from '@/lib/filters'
 import { toMediaList, pageLight } from '@/lib/media'
 
-type SearchParams = {
-  type?: string
-  genre?: string
-  sort?: string
-  rating?: string
-  year?: string
-  page?: string
-  provider?: string
-}
-
-function pageHref(sp: SearchParams, page: number) {
-  const params = new URLSearchParams()
-  for (const key of ['type', 'genre', 'sort', 'rating', 'year', 'provider'] as const) {
-    if (sp[key]) params.set(key, sp[key])
-  }
-  params.set('page', String(page))
-  return `/discover?${params}`
-}
-
-export default async function DiscoverPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
+export default async function DiscoverPage({ searchParams }: { searchParams: Promise<Filters> }) {
   const sp = await searchParams
   const type = sp.type === 'tv' ? 'tv' : 'movie'
   const genre = sp.genre ?? ''
@@ -55,6 +37,7 @@ export default async function DiscoverPage({ searchParams }: { searchParams: Pro
   const totalPages = Math.min(data.total_pages, 20)
   const firstPage = Math.max(1, Math.min(currentPage - 2, totalPages - 4))
   const genreName = (type === 'tv' ? tvGenres : movieGenres).find(g => String(g.id) === genre)?.name
+  const active = activeFilters(sp, genreName)
   const kind = type === 'tv' ? 'series' : 'películas'
 
   return (
@@ -67,7 +50,18 @@ export default async function DiscoverPage({ searchParams }: { searchParams: Pro
         <Suspense fallback={null}>
           <DiscoverFilters genres={movieGenres} tvGenres={tvGenres} />
         </Suspense>
-        <div>
+        <div className="results">
+          {active.length > 0 && (
+            <nav className="tags active-filters" aria-label="Filtros puestos">
+              {active.map(f => (
+                <Link key={f.label} href={f.href} prefetch={false} scroll={false} aria-label={`Quitar el filtro ${f.label}`}>
+                  {f.label}
+                  <svg viewBox="0 0 12 12" width="10" height="10" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M1 1l10 10M11 1L1 11" /></svg>
+                </Link>
+              ))}
+              {active.length > 1 && <Link href={`/discover?type=${type}`} prefetch={false} scroll={false} className="clear">Quitar todos</Link>}
+            </nav>
+          )}
           {results.length === 0 ? (
             <div className="empty">
               <h2>Nada encaja con estos filtros</h2>
@@ -79,11 +73,11 @@ export default async function DiscoverPage({ searchParams }: { searchParams: Pro
           )}
           {totalPages > 1 && (
             <nav className="pages" aria-label="Páginas">
-              {currentPage > 1 && <Link href={pageHref(sp, currentPage - 1)} prefetch={false}>Anterior</Link>}
+              {currentPage > 1 && <Link href={discoverHref(sp, { page: String(currentPage - 1) })} prefetch={false}>Anterior</Link>}
               {Array.from({ length: Math.min(5, totalPages) }, (_, i) => firstPage + i).map(p => (
-                <Link key={p} href={pageHref(sp, p)} prefetch={false} aria-current={p === currentPage ? 'page' : undefined}>{p}</Link>
+                <Link key={p} href={discoverHref(sp, { page: String(p) })} prefetch={false} aria-current={p === currentPage ? 'page' : undefined}>{p}</Link>
               ))}
-              {currentPage < totalPages && <Link href={pageHref(sp, currentPage + 1)} prefetch={false}>Siguiente</Link>}
+              {currentPage < totalPages && <Link href={discoverHref(sp, { page: String(currentPage + 1) })} prefetch={false}>Siguiente</Link>}
             </nav>
           )}
         </div>

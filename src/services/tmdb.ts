@@ -51,6 +51,7 @@ export type TmdbReview = {
   author_details: { rating?: number | null; avatar_path?: string | null }
   content: string
   created_at: string
+  url?: string
 }
 
 export type TmdbCollection = {

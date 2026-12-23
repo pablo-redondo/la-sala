@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 import Logo from '@/components/Logo'
+import { closeOnBackdrop } from '@/lib/dialog'
 
 const NAV = [
   { href: '/movies', label: 'Películas' },
@@ -85,7 +86,7 @@ export default function Navbar() {
         <button type="button" onClick={() => menu.current?.showModal()}><Icon name="menu" />Menú</button>
       </nav>
 
-      <dialog ref={menu} className="sheet" aria-label="Menú">
+      <dialog ref={menu} className="sheet" aria-label="Menú" onClick={closeOnBackdrop}>
         <nav>
           {NAV.map(({ href, label }) => (
             <Link key={href} prefetch={false} href={href} aria-current={current(href)} onClick={() => menu.current?.close()}>{label}</Link>
@@ -94,7 +95,7 @@ export default function Navbar() {
         <button type="button" className="button" onClick={() => menu.current?.close()}>Cerrar</button>
       </dialog>
 
-      <dialog ref={search} className="sheet search-sheet" aria-label="Buscar">
+      <dialog ref={search} className="sheet search-sheet" aria-label="Buscar" onClick={closeOnBackdrop}>
         <form onSubmit={onSearch} role="search">
           <label htmlFor="q">Busca una película, una serie o una persona</label>
           <input id="q" name="q" type="search" autoComplete="off" enterKeyHint="search" autoFocus />
