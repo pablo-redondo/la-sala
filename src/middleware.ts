@@ -15,10 +15,10 @@ const WINDOW_MS = 60_000
 const MAX_REQUESTS = 60
 const MAX_TRACKED_IPS = 5000
 
-// Per-instance, in-memory limiter — Vercel can route requests to multiple
-// isolated middleware instances, so this caps a single instance's exposure
-// rather than guaranteeing one global ceiling. It's enough to stop a naive
-// scraping loop; pair with Vercel Firewall for a hard account-wide limit.
+// Per-instance, in-memory limiter — Cloudflare can route requests to multiple
+// isolated Worker instances, so this caps a single instance's exposure rather
+// than guaranteeing one global ceiling. It's enough to stop a naive scraping
+// loop; use a Cloudflare rate limiting rule for a hard limit.
 const hits = new Map<string, { count: number; resetAt: number }>()
 
 function getClientIp(req: NextRequest): string {
