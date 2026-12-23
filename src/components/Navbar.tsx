@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef } from 'react'
+import Logo from '@/components/Logo'
 
 const NAV = [
   { href: '/movies', label: 'Películas' },
@@ -63,7 +64,7 @@ export default function Navbar() {
     <>
       <header className="top">
         <div className="wrap top-in">
-          <Link prefetch={false} href="/" className="wordmark">La Sala</Link>
+          <Link prefetch={false} href="/" className="wordmark"><Logo /></Link>
           <nav className="top-links" aria-label="Principal">
             {NAV.map(({ href, label }) => (
               <Link key={href} prefetch={false} href={href} aria-current={current(href)}>{label}</Link>
