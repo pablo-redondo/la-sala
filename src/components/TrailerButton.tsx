@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { closeOnBackdrop } from '@/lib/dialog'
 
 export default function TrailerButton({ videoKey }: { videoKey: string }) {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -10,8 +11,7 @@ export default function TrailerButton({ videoKey }: { videoKey: string }) {
       <button type="button" className="ticket" onClick={() => { setOpen(true); dialog.current?.showModal() }}>
         Ver tráiler
       </button>
-      <dialog ref={dialog} className="trailer" aria-label="Tráiler" onClose={() => setOpen(false)}
-        onClick={e => { if (e.target === e.currentTarget) dialog.current?.close() }}>
+      <dialog ref={dialog} className="trailer" aria-label="Tráiler" onClose={() => setOpen(false)} onClick={closeOnBackdrop}>
         <button type="button" className="button" onClick={() => dialog.current?.close()}>Cerrar</button>
         {open && (
           <iframe src={`https://www.youtube-nocookie.com/embed/${videoKey}?autoplay=1&rel=0`}

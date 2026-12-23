@@ -2,6 +2,7 @@ export const revalidate = 3600
 
 import Image from 'next/image'
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getTmdbTVDetail } from '@/services/tmdb'
 import { isTmdbId } from '@/lib/ids'
@@ -14,6 +15,7 @@ import Shelf from '@/components/Shelf'
 import TmdbWatchlistButton from '@/components/TmdbWatchlistButton'
 import TrailerButton from '@/components/TrailerButton'
 import WatchProvidersSection from '@/components/WatchProvidersSection'
+import WatchSummary from '@/components/WatchSummary'
 
 function pickTrailer(videos: { key: string; site: string; type: string; official: boolean }[]) {
   const yt = videos.filter(v => v.site === 'YouTube')
@@ -25,6 +27,16 @@ function pickContentRating(contentRatings: { results: { iso_3166_1: string; rati
   const es = contentRatings.results.find(r => r.iso_3166_1 === 'ES')?.rating
   const us = contentRatings.results.find(r => r.iso_3166_1 === 'US')?.rating
   return es ?? us ?? null
+}
+
+/** Lo que se ve al compartir el enlace. La pestaña dice siempre «La Sala». */
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params
+  const data = isTmdbId(id) ? await getTmdbTVDetail(id) : null
+  if (!data) return {}
+  const description = data.overview || undefined
+  const image = getBackdropUrl(data.backdrop_path, 'w1280')
+  return { description, openGraph: { siteName: 'La Sala', locale: 'es_ES', type: 'video.tv_show', title: data.name, description, ...(image && { images: [image] }) } }
 }
 
 export default async function TmdbTVPage({ params }: { params: Promise<{ id: string }> }) {
@@ -68,6 +80,7 @@ export default async function TmdbTVPage({ params }: { params: Promise<{ id: str
           { label: 'con', names: cast.slice(0, 6).map(c => c.name) },
           { label: 'en', names: (show.networks ?? []).slice(0, 2).map(n => n.name) },
         ]}
+        watch={<WatchSummary providers={providers} inSpain={!!spain} />}
         actions={<>
           {trailerKey && <TrailerButton videoKey={trailerKey} />}
           <TmdbWatchlistButton tmdbId={show.id} type="tv" title={show.name} posterPath={show.poster_path} year={year} rating={rating} />
@@ -94,8 +107,6 @@ export default async function TmdbTVPage({ params }: { params: Promise<{ id: str
           </ul>
         </section>
       )}
-      <CastSection cast={cast} />
-      <Gallery images={show.images?.backdrops} />
       <div className="wrap pair">
         {providers && <WatchProvidersSection providers={providers} inSpain={!!spain} />}
         <Datasheet rows={[
@@ -108,6 +119,8 @@ export default async function TmdbTVPage({ params }: { params: Promise<{ id: str
           ['Producción', show.production_companies?.map(c => c.name).join(', ')],
         ]} />
       </div>
+      <CastSection cast={cast} />
+      <Gallery images={show.images?.backdrops} />
       <Reviews reviews={show.reviews?.results} />
       <Keywords items={show.keywords?.results} />
       <Shelf title="Si te gusta, sigue por aquí" items={similar} size="large" />

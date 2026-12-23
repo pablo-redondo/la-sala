@@ -3,6 +3,7 @@
 import { useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import LinkPending from '@/components/LinkPending'
 import Lockup from '@/components/Lockup'
 import TmdbWatchlistButton from '@/components/TmdbWatchlistButton'
 import { getBackdropUrl, getPosterUrl } from '@/lib/tmdb'
@@ -27,7 +28,7 @@ export default function Curtain({ items }: { items: Media[] }) {
                 <Lockup text={item.title} as="h2" maxHeight={0.42} />
                 <p className="fold-text">{item.overview}</p>
                 <div className="actions">
-                  <Link prefetch={false} href={item.href} className="ticket">Ver ficha</Link>
+                  <Link prefetch={false} href={item.href} className="ticket">Ver ficha<LinkPending /></Link>
                   <TmdbWatchlistButton tmdbId={Number(item.id)} type={item.kind} title={item.title}
                     posterPath={item.poster} year={item.year} rating={item.rating} />
                   <span className="fold-meta">

@@ -26,7 +26,10 @@ export default function Drift({ className, children }: { className: string; chil
   // Solo se mueven las filas que no caben, y la copia que cierra el bucle se crea al acercarse.
   useEffect(() => {
     const el = box.current!
-    const resize = new ResizeObserver(() => setOverflows(list.current!.offsetWidth > el.clientWidth))
+    const resize = new ResizeObserver(() => {
+      // Durante el cambio de página React ya ha soltado la lista y esto aún puede llegar.
+      if (list.current) setOverflows(list.current.offsetWidth > el.clientWidth)
+    })
     resize.observe(el)
     resize.observe(list.current!)
     const approach = new IntersectionObserver(([entry]) => {
@@ -59,6 +62,7 @@ export default function Drift({ className, children }: { className: string; chil
     const tabbed = () => el.contains(document.activeElement) && document.activeElement!.matches(':focus-visible')
 
     function step(now: number) {
+      if (!list.current || !copy.current) return
       const dt = Math.min(now - last, 50) / 1000
       last = now
       const still = hovered || touching || now < restUntil || tabbed()
@@ -68,8 +72,8 @@ export default function Drift({ className, children }: { className: string; chil
       if (Math.abs(el.scrollLeft - position) > 2) position = el.scrollLeft
       if (speed > 0.5) {
         position += speed * dt
-        const period = distance(list.current!, copy.current!)
-        if (position >= period + list.current!.offsetLeft) position -= period
+        const period = distance(list.current, copy.current)
+        if (position >= period + list.current.offsetLeft) position -= period
         el.scrollLeft = position
       }
       frame = requestAnimationFrame(step)

@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import LinkPending from '@/components/LinkPending'
 import { getPosterUrl } from '@/lib/tmdb'
 import { formatRating, type Media } from '@/lib/media'
 
@@ -20,6 +21,7 @@ export default function Poster({ item, note, showKind, sizes = '(max-width: 640p
         {src
           ? <Image src={src} alt="" fill sizes={sizes} />
           : <span className="poster-empty">{item.title}</span>}
+        <LinkPending />
       </span>
       <span className="poster-title">{item.title}</span>
       <span className="poster-meta">

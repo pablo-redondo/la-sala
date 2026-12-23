@@ -1,41 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useTransition } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import type { TmdbGenre } from '@/services/tmdb'
-import { PROVIDERS } from '@/lib/providers'
-
-type Option = { value: string; label: string }
-
-const SORT: Option[] = [
-  { value: 'popularity.desc', label: 'Más populares' },
-  { value: 'vote_average.desc', label: 'Mejor valoradas' },
-  { value: 'primary_release_date.desc', label: 'Más recientes' },
-  { value: 'revenue.desc', label: 'Mayor recaudación' },
-]
-const RATING: Option[] = [
-  { value: '', label: 'Cualquiera' },
-  { value: '6', label: '6 o más' },
-  { value: '7', label: '7 o más' },
-  { value: '8', label: '8 o más' },
-  { value: '9', label: '9 o más' },
-]
-const YEAR: Option[] = [
-  { value: '', label: 'Cualquiera' },
-  { value: '2025', label: '2025' },
-  { value: '2024', label: '2024' },
-  { value: '2023', label: '2023' },
-  { value: '2022', label: '2022' },
-  { value: '2020', label: '2020–2021' },
-  { value: '2015', label: '2015–2019' },
-  { value: '2010', label: '2010–2014' },
-  { value: '2000', label: '2000–2009' },
-  { value: '1990', label: '1990–1999' },
-  { value: '1980', label: 'Antes de 1990' },
-]
+import { PROVIDER, RATING, SORT, yearOptions, type Option } from '@/lib/filters'
 
 export default function DiscoverFilters({ genres, tvGenres }: { genres: TmdbGenre[]; tvGenres: TmdbGenre[] }) {
   const [open, setOpen] = useState(false)
+  const [pending, startTransition] = useTransition()
   const router = useRouter()
   const sp = useSearchParams()
   const type = sp.get('type') === 'tv' ? 'tv' : 'movie'
@@ -49,22 +21,25 @@ export default function DiscoverFilters({ genres, tvGenres }: { genres: TmdbGenr
     params.delete('page')
     // Los géneros de películas y series tienen identificadores distintos.
     if (key === 'type') params.delete('genre')
-    router.push(`/discover?${params}`, { scroll: false })
+    startTransition(() => router.push(`/discover?${params}`, { scroll: false }))
   }
 
-  const group = (legend: string, key: string, options: Option[], fallback = '') => (
-    <fieldset>
-      <legend>{legend}</legend>
-      <div className="options">
-        {options.map(o => (
-          <button key={o.value} type="button" aria-pressed={(sp.get(key) ?? fallback) === o.value} onClick={() => update(key, o.value)}>{o.label}</button>
-        ))}
-      </div>
-    </fieldset>
-  )
+  const group = (legend: string, key: string, options: Option[], { fallback = '', open = false } = {}) => {
+    const value = sp.get(key) ?? fallback
+    return (
+      <details open={open}>
+        <summary>{legend}<span>{options.find(o => o.value === value)?.label}</span></summary>
+        <div className="options" role="group" aria-label={legend}>
+          {options.map(o => (
+            <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => update(key, o.value)}>{o.label}</button>
+          ))}
+        </div>
+      </details>
+    )
+  }
 
   return (
-    <div className="filters">
+    <div className="filters" aria-busy={pending}>
       <div className="kind" role="group" aria-label="Tipo">
         <button type="button" aria-pressed={type === 'movie'} onClick={() => update('type', 'movie')}>Películas</button>
         <button type="button" aria-pressed={type === 'tv'} onClick={() => update('type', 'tv')}>Series</button>
@@ -73,11 +48,11 @@ export default function DiscoverFilters({ genres, tvGenres }: { genres: TmdbGenr
         {open ? 'Ocultar filtros' : active ? `Filtros (${active})` : 'Filtros'}
       </button>
       <div id="filter-groups" className={`filter-groups${open ? ' is-open' : ''}`}>
-        {group('Género', 'genre', [{ value: '', label: 'Todos' }, ...(type === 'tv' ? tvGenres : genres).map(g => ({ value: String(g.id), label: g.name }))])}
-        {group('Orden', 'sort', type === 'tv' ? SORT.slice(0, 2) : SORT, 'popularity.desc')}
+        {group('Género', 'genre', [{ value: '', label: 'Todos' }, ...(type === 'tv' ? tvGenres : genres).map(g => ({ value: String(g.id), label: g.name }))], { open: true })}
+        {group('Orden', 'sort', type === 'tv' ? SORT.slice(0, 2) : SORT, { fallback: SORT[0].value })}
         {group('Nota', 'rating', RATING)}
-        {group('Plataforma', 'provider', [{ value: '', label: 'Todas' }, ...PROVIDERS.map(p => ({ value: p.id, label: p.name }))])}
-        {type === 'movie' && group('Año', 'year', YEAR)}
+        {group('Plataforma', 'provider', PROVIDER, { open: true })}
+        {type === 'movie' && group('Año', 'year', yearOptions())}
       </div>
     </div>
   )

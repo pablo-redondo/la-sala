@@ -1,5 +1,6 @@
 export const revalidate = 3600
 
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getTmdbMovieDetail } from '@/services/tmdb'
 import type { TmdbReleaseDateEntry } from '@/services/tmdb'
@@ -13,6 +14,7 @@ import Shelf from '@/components/Shelf'
 import TmdbWatchlistButton from '@/components/TmdbWatchlistButton'
 import TrailerButton from '@/components/TrailerButton'
 import WatchProvidersSection from '@/components/WatchProvidersSection'
+import WatchSummary from '@/components/WatchSummary'
 
 function pickTrailer(videos: { key: string; site: string; type: string; official: boolean }[]) {
   const yt = videos.filter(v => v.site === 'YouTube')
@@ -32,6 +34,16 @@ function pickCertification(releaseDates: { results: { iso_3166_1: string; releas
 }
 
 const millions = (n: number) => n ? `${Math.round(n / 1e6).toLocaleString('es')} M$` : null
+
+/** Lo que se ve al compartir el enlace. La pestaña dice siempre «La Sala». */
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params
+  const data = isTmdbId(id) ? await getTmdbMovieDetail(id) : null
+  if (!data) return {}
+  const description = data.overview || undefined
+  const image = getBackdropUrl(data.backdrop_path, 'w1280')
+  return { description, openGraph: { siteName: 'La Sala', locale: 'es_ES', type: 'video.movie', title: data.title, description, ...(image && { images: [image] }) } }
+}
 
 export default async function TmdbMoviePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -71,15 +83,13 @@ export default async function TmdbMoviePage({ params }: { params: Promise<{ id: 
           { label: 'música', names: names(['Original Music Composer'], 2) },
           { label: 'fotografía', names: names(['Director of Photography'], 1) },
         ]}
+        watch={<WatchSummary providers={providers} inSpain={!!spain} />}
         actions={<>
           {trailerKey && <TrailerButton videoKey={trailerKey} />}
           <TmdbWatchlistButton tmdbId={movie.id} type="movie" title={movie.title} posterPath={movie.poster_path} year={year} rating={rating} />
           {movie.imdb_id && <a href={`https://www.imdb.com/title/${movie.imdb_id}/`} target="_blank" rel="noopener noreferrer" className="button">IMDb</a>}
         </>}
       />
-      <CastSection cast={cast} />
-      <Gallery images={movie.images?.backdrops} />
-      {movie.belongs_to_collection && <Saga id={movie.belongs_to_collection.id} name={movie.belongs_to_collection.name} />}
       <div className="wrap pair">
         {providers && <WatchProvidersSection providers={providers} inSpain={!!spain} />}
         <Datasheet rows={[
@@ -91,6 +101,9 @@ export default async function TmdbMoviePage({ params }: { params: Promise<{ id: 
           ['Producción', movie.production_companies?.map(c => c.name).join(', ')],
         ]} />
       </div>
+      <CastSection cast={cast} />
+      <Gallery images={movie.images?.backdrops} />
+      {movie.belongs_to_collection && <Saga id={movie.belongs_to_collection.id} name={movie.belongs_to_collection.name} />}
       <Reviews reviews={movie.reviews?.results} />
       <Keywords items={movie.keywords?.keywords} />
       <Shelf title="Si te gusta, sigue por aquí" items={similar} size="large" />
