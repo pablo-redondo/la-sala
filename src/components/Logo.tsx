@@ -1,19 +1,17 @@
-import { useId } from 'react'
-
-/** El icono de la pestaña (src/app/icon.svg) y el nombre, teñidos con la luz de la sala. */
+/**
+ * El icono de la pestaña (src/app/icon.svg) y el nombre, teñidos con la luz de la sala.
+ * La pantalla curva y las filas de butacas, que también son una señal.
+ */
 export default function Logo() {
-  const glow = useId()
   return (
     <>
       <svg className="logo-mark" viewBox="0 0 64 64" aria-hidden>
-        <defs>
-          <linearGradient id={glow} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="var(--light)" stopOpacity=".7" />
-            <stop offset="1" stopColor="var(--light)" stopOpacity=".05" />
-          </linearGradient>
-        </defs>
-        <path fill={`url(#${glow})`} d="M7 45Q32 38 57 45L70 64H-6Z" />
-        <path fill="var(--light)" d="M6 12Q32 20 58 12V40Q32 33 6 40Z" />
+        <path fill="var(--light)" d="M6 8Q32 16 58 8V33Q32 26 6 33Z" />
+        <g fill="none" stroke="var(--light)" strokeWidth="5">
+          <path opacity=".8" d="M15 41.5Q32 37 49 41.5" />
+          <path opacity=".5" d="M10.5 50Q32 44.3 53.5 50" />
+          <path opacity=".25" d="M6 58.5Q32 51.6 58 58.5" />
+        </g>
       </svg>
       La Sala
     </>
