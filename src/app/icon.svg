@@ -1,14 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="luz" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffa598" stop-opacity=".7"/>
-      <stop offset="1" stop-color="#ffa598" stop-opacity=".05"/>
-    </linearGradient>
-    <clipPath id="sala"><rect width="64" height="64" rx="14"/></clipPath>
-  </defs>
-  <g clip-path="url(#sala)">
+  <!-- La pantalla curva y las filas de butacas, que también son una señal -->
+  <clipPath id="m"><rect width="64" height="64" rx="14"/></clipPath>
+  <g clip-path="url(#m)">
     <path fill="#2b0a08" d="M0 0h64v64H0z"/>
-    <path fill="url(#luz)" d="M7 45Q32 38 57 45L70 64H-6Z"/>
-    <path fill="#ffa598" d="M6 12Q32 20 58 12V40Q32 33 6 40Z"/>
+    <path fill="#ffa598" d="M6 8Q32 16 58 8V33Q32 26 6 33Z"/><g fill="none" stroke="#ffa598" stroke-width="5"><path opacity=".8" d="M15 41.5Q32 37 49 41.5"/><path opacity=".5" d="M10.5 50Q32 44.3 53.5 50"/><path opacity=".25" d="M6 58.5Q32 51.6 58 58.5"/></g>
   </g>
 </svg>
