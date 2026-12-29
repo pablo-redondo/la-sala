@@ -90,6 +90,18 @@ Para esta revisión seguí las guías de
 [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance), del equipo de
 Chrome.
 
+## Cómo lo hice
+
+Dirigiendo a una IA, Claude, que por eso figura como coautor en los commits.
+
+- **Lo que decidí yo.** Que lo importante fuera dónde ver cada título en España, y no solo su
+  nota. Que la clave de TMDB no llegara al navegador, que los filtros fueran en la URL para
+  poder compartirlos y que todo cupiera en el plan gratuito de Cloudflare.
+- **Lo que hizo la IA.** Proponer soluciones y escribir la mayor parte del código.
+- **Cómo lo comprobé.** Reviso cada cambio: si no entiendo por qué está una línea, no se sube.
+  En cada push, GitHub Actions pasa lint, build y los tests de la caché, los títulos, los
+  filtros y los identificadores.
+
 ## En local
 
 Hacen falta Node 22.18 o superior, pnpm y una clave gratuita de
