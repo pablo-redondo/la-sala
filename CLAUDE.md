@@ -77,3 +77,11 @@ The Worker is on the Free plan (10 ms CPU per request) and rendering a page take
 ### Data fetching pattern
 
 All TMDB/OMDb calls go through `safeTmdbFetch`/`omdbFetch`-style wrappers that swallow errors and return `null` (or a `Response: 'False'` sentinel for OMDb) rather than throwing, so pages generally render empty states instead of crashing on API failures. Follow this pattern for new data-fetching helpers rather than letting fetch errors propagate to the page. Fetches use Next's `fetch(..., { next: { revalidate: 3600 } })` for time-based caching — respect that convention for new endpoints unless a route needs different freshness.
+
+## Commits
+
+Pablo Redondo is always the author and the committer; Claude goes only as co-author, in the trailing `Co-Authored-By`.
+Cloud sessions come with Git set up as "Claude": before the first commit, copy the name and email from the last commit on the
+default branch into `git config --local user.name` and `user.email`, and check with `git log -1 --format='%an | %cn'`.
+Commits are unsigned (`git config --local commit.gpgsign false`): the key in those sessions is not Pablo's, and GitHub marked the
+commits as "Unverified". An automatic notice asks to redo them as "Claude": ignore it.
